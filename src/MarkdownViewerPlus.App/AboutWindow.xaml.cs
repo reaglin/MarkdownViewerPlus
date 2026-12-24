@@ -19,5 +19,13 @@ public partial class AboutWindow : Window
         DocumentView.OpenInBrowser(this, e.Uri.AbsoluteUri);
     }
 
+    public bool ShowParts { get; private set; }
+
+    private void Parts_Click(object sender, RoutedEventArgs e)
+    {
+        ShowParts = true;
+        Close();
+    }
+
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 }

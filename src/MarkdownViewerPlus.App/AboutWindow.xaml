@@ -34,7 +34,15 @@
             Privacy policy:
             <Hyperlink NavigateUri="https://softwareplus.ai/markdownviewer/privacy/" RequestNavigate="Link_RequestNavigate" ToolTip="Opens MarkdownViewer+'s privacy policy in your web browser">softwareplus.ai/markdownviewer/privacy</Hyperlink>
         </TextBlock>
-        <TextBlock TextWrapping="Wrap" Margin="0,0,0,14" Text="Published on the Microsoft Store by Dean Eaglin. Free." />
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            The program's code, on GitHub:
+            <Hyperlink NavigateUri="https://github.com/reaglin/MarkdownViewerPlus" RequestNavigate="Link_RequestNavigate" ToolTip="Opens the program's code on GitHub in your web browser">github.com/reaglin/MarkdownViewerPlus</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            Made with parts shared by other people:
+            <Hyperlink Click="Parts_Click" ToolTip="Opens the list of open-source parts and their licenses in a tab">open-source parts and their licenses</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,14" Text="Published on the Microsoft Store by Dean Eaglin. Free and open source." />
         <Button Content="_Close" IsDefault="True" IsCancel="True" HorizontalAlignment="Right" ToolTip="Closes this window (Esc or Enter)" Click="Close_Click" />
     </StackPanel>
 </Window>

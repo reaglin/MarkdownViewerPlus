@@ -424,7 +424,12 @@ public partial class MainWindow : Window
     private void Feedback_Click(object sender, RoutedEventArgs e) =>
         DocumentView.OpenInBrowser(this, $"https://softwareplus.ai/feedback/?program=markdownviewer&version={StoreUpdates.CurrentVersion}");
     private void Update_Click(object sender, RoutedEventArgs e) => StoreUpdates.CheckAsync(this).Run();
-    private void About_Click(object sender, RoutedEventArgs e) => new AboutWindow(this).ShowDialog();
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        var about = new AboutWindow(this);
+        about.ShowDialog();
+        if (about.ShowParts) ShowOwnFileAsync("Open-source parts.md").Run();
+    }
 
     private void Window_DragOver(object sender, DragEventArgs e)
     {
