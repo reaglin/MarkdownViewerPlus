@@ -6,6 +6,9 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>MarkdownViewerPlus</AssemblyName>
     <RootNamespace>MarkdownViewerPlus.App</RootNamespace>
+    <!-- The name Windows shows in "Open with". -->
+    <AssemblyTitle>MarkdownViewer+</AssemblyTitle>
+    <ApplicationIcon>MarkdownViewerPlus.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- WPF's light and dark theme (ThemeMode) is still marked experimental. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>

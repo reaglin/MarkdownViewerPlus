@@ -19,6 +19,7 @@
             <MenuItem Header="_File" SubmenuOpened="FileMenu_Opened">
                 <MenuItem Header="_Open…" InputGestureText="Ctrl+O" Click="Open_Click" ToolTip="Choose a Markdown or HTML file to read" />
                 <MenuItem x:Name="RecentMenu" Header="_Recent files" ToolTip="The last 15 files you opened, and the whole list" />
+                <MenuItem Header="Make this the _default for .md files…" Click="MakeDefault_Click" ToolTip="So that a double-click on a Markdown file opens it here" />
                 <Separator />
                 <MenuItem x:Name="SaveItem" Header="Save _As…" InputGestureText="Ctrl+Shift+S" Click="Save_Click" ToolTip="Save this document as a web page (HTML), a PDF or Markdown. The file you are reading is not changed" />
                 <MenuItem x:Name="PrintItem" Header="_Print…" InputGestureText="Ctrl+P" Click="Print_Click" ToolTip="Choose a printer and print this document, in light colors" />

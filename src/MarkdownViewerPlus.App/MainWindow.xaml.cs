@@ -354,6 +354,24 @@ public partial class MainWindow : Window
         RecentMenu.Items.Add(all);
     }
 
+    private void MakeDefault_Click(object sender, RoutedEventArgs e)
+    {
+        const string title = Program + " — Default for .md files";
+        if (DefaultProgram.IsDefault())
+        {
+            MessageBox.Show(this, $"{Program} is already the default: a double-click on a .md file opens it here.", title, MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (MessageBox.Show(this, $"Then a double-click on a .md file opens it in {Program}.\n\nWindows wants you to choose this yourself. After you press OK, Windows Settings opens:\n\n" +
+                $"1.  Under {Program}, click \".md\".\n2.  Choose {Program}, and press \"Set default\".\n3.  You can do the same for \".markdown\".",
+                title, MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK) return;
+        try { DocumentView.OpenInBrowser(this, DefaultProgram.Offer()); }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+        {
+            Tell($"Windows did not let {Program} add itself to the list of programs. You can still right-click a .md file and choose Open with.\n\nDetails for support: {ex.Message}");
+        }
+    }
+
     private void AllRecent_Click(object sender, RoutedEventArgs e) => ShowRecent();
 
     private void ShowRecent()

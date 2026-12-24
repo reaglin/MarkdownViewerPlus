@@ -8,6 +8,12 @@ This help is itself a Markdown file. Click a heading in **Contents** on the left
 - It reads Markdown (`.md`, `.markdown`) and web page files (`.html`, `.htm`). Your files are never changed.
 - **Recent…** (Ctrl+R) lists up to 500 files you opened before, newest first. The start screen shows the same list.
 
+### Opening with a double-click
+
+Choose **File ▸ Make this the default for .md files…** once. Windows Settings opens; click **.md** there, choose MarkdownViewer+ and press **Set default**. After that, a double-click on a Markdown file in File Explorer opens it here, in a new tab if the program is already running.
+
+To open a web page file here, right-click it and choose **Open with**. Your browser stays the default for those.
+
 ### Finding a recent file
 
 Type parts of the name or the folder, in any order. For example, `plc plan` finds `PLCPlus\docs\DEVELOPMENT-PLAN.md`. Then press Enter.

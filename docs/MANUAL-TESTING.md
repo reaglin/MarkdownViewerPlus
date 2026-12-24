@@ -48,4 +48,13 @@ Not in it yet: the Store version, and the web pages that Help links to and About
 6. If you use 150 % scaling or Narrator, look at each screen once. *(Not tested by Claude.)*
 7. Maximize the window and drag its edge while a file is open: the page fills the width each time.
 
+## Hand-test 4 — the icon and the double-click (5.1, 5.2a, 2026-12-24)
+
+1. Look at the icon (B, your choice) in the window, on the taskbar and in File Explorer.
+2. **File ▸ Make this the default for .md files…**, OK. In Settings click **.md**, choose MarkdownViewer+ and press **Set default**. Do the same for **.markdown**.
+3. Double-click a `.md` file with the program closed, and another with it open: the second becomes a tab, and the window comes to the front.
+4. Choose the command again: it says that the program is already the default.
+
+The default points at this copy, `manual-test\MarkdownViewerPlus.exe`; do not move it. When the Store version is installed, choose the default once more, there.
+
 For whoever tests by script: set `MARKDOWNVIEWER_DATA` to another folder, so that Ron's own list and open window are left alone.

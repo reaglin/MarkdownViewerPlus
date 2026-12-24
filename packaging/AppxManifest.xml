@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- The Store identity Partner Center issued for MarkdownViewer+ (docs/PLAN.md section 8):
+
+       Package/Identity/Name        DeanEaglin.MarkdownViewer
+       Package/Identity/Publisher   CN=E88392BA-A722-4B3A-8372-04403A55AA63
+       PublisherDisplayName         Dean Eaglin
+       Package Family Name          DeanEaglin.MarkdownViewer_xs303fgqvwdg8
+       Store ID                     9PBDB6NZSKQQ
+
+     pack.ps1 rewrites Version from MarkdownViewerPlusVersion, and Publisher for a local signed test build. -->
+
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="DeanEaglin.MarkdownViewer"
+    Publisher="CN=E88392BA-A722-4B3A-8372-04403A55AA63"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>MarkdownViewer+</DisplayName>
+    <PublisherDisplayName>Dean Eaglin</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="MarkdownViewerPlus" Executable="MarkdownViewerPlus.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="MarkdownViewer+"
+        Description="Reads Markdown files as finished pages, and saves them as HTML or PDF"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          ShortName="MarkdownViewer+"
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square71x71Logo="Assets\Square71x71Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#5B2A86" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- File Explorer passes the file's path on the command line. A person can make the program the default for
+             these in Windows Settings; File > Make this the default for .md files opens that page. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="markdown">
+            <uap:DisplayName>Markdown file</uap:DisplayName>
+            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.md</uap:FileType>
+              <uap:FileType>.markdown</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <!-- Web pages too, for "Open with". The browser stays their default. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="webpage">
+            <uap:DisplayName>Web page file</uap:DisplayName>
+            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.html</uap:FileType>
+              <uap:FileType>.htm</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- internetClient: pictures from the web, only after the person clicks to show them. -->
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>

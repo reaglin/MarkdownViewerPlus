@@ -1,6 +1,6 @@
 # MarkdownViewer+ — development plan
 
-The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code), 2 (the viewer, with tabs) and 3 (Save As and Print) were built the same day.** ⚠️ Ron: hand-tests 1 to 3 in `MANUAL-TESTING.md`. Phase 4 was built the same day. Phase 5, the Store, is next.
+The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code), 2 (the viewer, with tabs) and 3 (Save As and Print) were built the same day.** ⚠️ Ron: hand-tests 1 to 3 in `MANUAL-TESTING.md`. Phase 4 was built the same day. Phase 5, the Store, is under way: the icon, the package and the default for .md files are built; the website and the listing are not started.
 
 **What it is for (Ron, 2026-12-24):** a tool Ron made to read the Markdown files of the active projects (`CLAUDE.md`, plans), all day long. Ron adds
 features as they are needed. So names that repeat in every project must always show which project they are from.
@@ -105,8 +105,9 @@ page with no message, and a PDF failed with 0x800700AA ("in use"). The program n
 
 | # | Task | Done when |
 |---|---|---|
-| 5.1 | ⬜ The icon | Ron chooses |
-| 5.2 | ⬜ MSIX packaging with the real identity (`PLAN.md` §8); `.md` and `.markdown` open with it, `.html` offered under "Open with" | a double-click on a `.md` file opens it in the installed copy |
+| 5.1 | ⚠️ The icon: the Markdown "M and down arrow" with the family's plus. **Ron chose it, 2026-12-24** ("I like the M icon (Icon B)"), from `resources/images/icon-options.png`. Drawn by `packaging/make-icon.py` | Ron has seen it in the program and on the taskbar |
+| 5.2 | ⚠️ Built: the Store package (`packaging/make-msixupload.ps1`; the family name matches Partner Center). `.md` and `.markdown` open with it, `.html` is offered under "Open with". Not installed or run as a package yet: that needs a trusted certificate or the Store | a double-click on a `.md` file opens it in the installed copy |
+| 5.2a | ⚠️ File ▸ Make this the default for .md files (Ron, 2026-12-24: "make sure it can be used as a default for md files"). Works for the hand-test copy too, without the Store: it adds itself to Windows' list for this user, and Ron chooses it in Settings | a double-click opens a tab |
 | 5.3 | ⬜ softwareplus.ai/markdownviewer: page, help, privacy policy with "Feedback you send"; `apps.json` | live |
 | 5.4 | ⬜ Listing, screenshots, the Windows App Certification Kit; the libraries' licence notices in About | Ron submits; `RELEASES.md` has its row |
 
