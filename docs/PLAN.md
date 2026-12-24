@@ -152,7 +152,7 @@ version, and links that open the browser. The privacy policy (`softwareplus.ai/m
 | D13 | The open files are tabs in one window | Ron, 2026-12-24 |
 | D14 | 500 recent files, found by parts of their name or folder | Ron asked for at least 100, 2026-12-24 |
 | D15 | The icon: a white M and down arrow on plum, with the plus | Ron, 2026-12-24 |
-| D16 | Free and open source | Ron, 2026-12-24 |
+| D16 | Free and open source, under the MIT license | Ron, 2026-12-24 |
 
 ## 8. The Microsoft Store identity
 

@@ -105,4 +105,4 @@ In `docs/release/screenshots/` (1600 x 1000), made by `tools/store-shots.ps1` fr
 | Privacy policy | https://softwareplus.ai/markdownviewer/privacy/ |
 | Store logo | `resources/images/StoreLogo-300x300.png` |
 | Copyright | © Ron Eaglin |
-| License terms | Leave the Store's standard terms, or paste the repository's license once Ron has chosen it |
+| License terms | MIT: paste the text of `LICENSE` |

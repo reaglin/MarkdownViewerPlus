@@ -110,7 +110,7 @@ page with no message, and a PDF failed with 0x800700AA ("in use"). The program n
 | 5.2a | ⚠️ File ▸ Make this the default for .md files (Ron, 2026-12-24: "make sure it can be used as a default for md files"). Works for the hand-test copy too, without the Store: it adds itself to Windows' list for this user, and Ron chooses it in Settings | a double-click opens a tab |
 | 5.3 | ⚠️ Written, not live: program page, help and privacy policy, on the branch `markdownviewer-pages` of SoftwarePlus. A copy to look at: `artifacts/site-preview/markdownviewer/index.html`. `apps.json` waits for the Store | Ron has read them; deployed; live |
 | 5.4 | ⚠️ Written: the listing, six screenshots and the submission answers (`docs/release/`). The licenses of the open-source parts are in Help ▸ About. The certification kit is not on this computer | Ron submits; `RELEASES.md` has its row |
-| 5.5 | ⚠️ Free and open source (Ron, 2026-12-24). To do: Ron chooses the license; the GitHub repository is made public. All commits were searched for keys, passwords and private paths: none found | the repository is public and has a `LICENSE` |
+| 5.5 | ⚠️ Free and open source (Ron, 2026-12-24). MIT license chosen by Ron and the GitHub repository made public the same day. All commits were searched for keys, passwords and private paths: none found | the repository is public and has a `LICENSE` |
 
 ## References
 

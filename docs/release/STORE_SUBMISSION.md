@@ -7,10 +7,10 @@ What Partner Center asks besides the listing (`STORE_LISTING.md`). Written 2026-
 | # | Step | State |
 |---|---|---|
 | 1 | Hand-tests 1 to 4 (`docs/MANUAL-TESTING.md`) | ⚠️ Ron |
-| 2 | Choose the open-source license; add `LICENSE` | ⚠️ Ron |
-| 3 | Make the GitHub repository public (the listing, About and the website link to it) | ⚠️ Ron says when |
+| 2 | The license: MIT (Ron, 2026-12-24), in `LICENSE` | done |
+| 3 | Make the GitHub repository public (the listing, About and the website link to it) | done 2026-12-24 (Ron) |
 | 4 | Website: merge the branch `markdownviewer-pages` in SoftwarePlus and deploy with `deploy.ps1`. The privacy page must be live before the submission | ⚠️ Ron says when |
-| 5 | Build the package from the released commit: `packaging/make-msixupload.ps1` | rebuilt 2026-12-24; again after step 2 |
+| 5 | Build the package from the released commit: `packaging/make-msixupload.ps1` | rebuilt 2026-12-24; the program has not changed since |
 | 6 | Windows App Certification Kit: `packaging/run-wack.ps1`, on a computer that has the Windows SDK | not run: this computer has no kit. The Store runs its own checks |
 
 ## After it is live

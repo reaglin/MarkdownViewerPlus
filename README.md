@@ -26,4 +26,9 @@ dotnet run --project src/MarkdownViewerPlus.App
 its decisions are in [docs/PLAN.md](docs/PLAN.md). The licenses of the parts it uses are in
 [Open-source parts](src/MarkdownViewerPlus.App/Sample/Open-source%20parts.md).
 
+## License
+
+[MIT](LICENSE). It covers the code. It does not cover Dr. Ron Eaglin's name and picture, or the MarkdownViewer+ name and icon: please
+use your own in a version you publish.
+
 Created by Dr. Ron Eaglin.
