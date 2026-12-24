@@ -11,7 +11,7 @@ Record each step as ✅ / ❌ with a note; ❌ and notes go back into `DEVELOPME
 
 ## Hand-test 1 — the viewer (phase 2, 2026-12-24)
 
-Not in it yet: the Help menu and About (phase 4), the icon (phase 5).
+Not in it yet: the Store version, and the web pages that Help links to and About (phase 4), the icon (phase 5).
 
 1. Start it. Does the first screen say what the program is for and what to do first?
 2. **Open the sample.** Headings, a table, a formula and a diagram show. Click a heading in Contents: the page goes there.
@@ -37,3 +37,15 @@ Not in it yet: the Help menu and About (phase 4), the icon (phase 5).
 9. Try to save a file under its own name: it is refused, and the file is unchanged.
 10. **File ▸ Print…** on your printer. *(Not tested by Claude.)*
 11. **Edit ▸ Copy as HTML** and **Copy as Markdown**, then paste into another program. *(Not tested by Claude.)*
+
+## Hand-test 3 — recent files and Help (phase 4, 2026-12-24)
+
+1. Read a few `CLAUDE.md` and plan files from different projects, then close all the tabs. Does each row say which project it is from?
+2. Press **Ctrl+R**, type parts of a project and a file, such as `plc plan`, and press Enter.
+3. Mark several files with Ctrl+click and press Enter: each opens in a tab.
+4. Remove one with **Delete**. Rename a file in File Explorer, then try to reopen it from the list. *(Clear the list was not tested by Claude.)*
+5. **F1**: is the help what you would want to read? **Help ▸ About**: are the words about you right?
+6. If you use 150 % scaling or Narrator, look at each screen once. *(Not tested by Claude.)*
+7. Maximize the window and drag its edge while a file is open: the page fills the width each time.
+
+For whoever tests by script: set `MARKDOWNVIEWER_DATA` to another folder, so that Ron's own list and open window are left alone.

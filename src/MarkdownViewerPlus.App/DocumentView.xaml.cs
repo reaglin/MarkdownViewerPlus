@@ -136,8 +136,25 @@ public partial class DocumentView : UserControl
         _ => CoreWebView2PreferredColorScheme.Auto,
     };
 
-    public static Task<CoreWebView2Environment> EnvironmentAsync() =>
-        _environment ??= CoreWebView2Environment.CreateAsync(null, Path.Combine(Settings.Folder, "WebView2"));
+    public static Task<CoreWebView2Environment> EnvironmentAsync() => _environment ??= FreeEnvironmentAsync();
+
+    /// <summary>After this program was stopped by force, Windows can keep the page viewer's folder busy for a while, and a
+    /// page view started there never appears and gives no error. So each folder is tried first, with a view nobody sees.</summary>
+    private static async Task<CoreWebView2Environment> FreeEnvironmentAsync()
+    {
+        foreach (var folder in new[] { "WebView2", "WebView2-2" })
+        {
+            CoreWebView2Environment environment;
+            try { environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Settings.Folder, folder)); }
+            catch (Exception ex) when (ex is not WebView2RuntimeNotFoundException) { continue; }
+            var trial = environment.CreateCoreWebView2ControllerAsync(new IntPtr(-3));   // HWND_MESSAGE: no window
+            // A trial that ends late, after its folder was given up, is closed then.
+            var closing = trial.ContinueWith(t => { if (t.IsCompletedSuccessfully) t.Result.Close(); else _ = t.Exception; },
+                CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.FromCurrentSynchronizationContext());
+            if (await Task.WhenAny(closing, Task.Delay(5_000)) == closing && trial.IsCompletedSuccessfully) return environment;
+        }
+        throw new InvalidOperationException("The page viewer's folder is in use. Close MarkdownViewer+, wait a minute and open it again.");
+    }
 
     /// <summary>The page's body with its formulas and diagrams drawn, for a saved page. The page view draws them, always
     /// in light colors. Null when it could not.</summary>
@@ -366,7 +383,11 @@ public partial class DocumentView : UserControl
 
     private void Post(object message) => View.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(message));
 
-    private void GoTo(string place) => Post(new { place });
+    /// <summary>Goes to a heading, now or as soon as the page is there.</summary>
+    public void GoTo(string place)
+    {
+        if (_ready) Post(new { place }); else _goTo = place;
+    }
 
     // ---- Links and Back -----------------------------------------------------------------------------------------
 
@@ -410,12 +431,14 @@ public partial class DocumentView : UserControl
         else await LoadAsync(visit.Path, visit.Top);
     }
 
-    private void Start(string address)
+    private void Start(string address) => OpenInBrowser(Window.GetWindow(this)!, address);
+
+    public static void OpenInBrowser(Window owner, string address)
     {
         try { Process.Start(new ProcessStartInfo(address) { UseShellExecute = true }); }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            Tell($"Windows could not open this link:\n\n{address}\n\nDetails for support: {ex.Message}");
+            MessageBox.Show(owner, $"Windows could not open this link:\n\n{address}\n\nDetails for support: {ex.Message}", Program, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

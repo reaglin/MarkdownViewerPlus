@@ -15,6 +15,9 @@
     <ProjectReference Include="..\MarkdownViewerPlus.Core\MarkdownViewerPlus.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Images\dr-ron-eaglin.jpg" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- KaTeX 0.19.1 and Mermaid 13.0.0, both MIT, unchanged from npm. -->
     <EmbeddedResource Include="Page\*" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="Sample\*" LogicalName="%(Filename)%(Extension)" />

@@ -1,0 +1,40 @@
+<Window x:Class="MarkdownViewerPlus.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About MarkdownViewer+" Width="600" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24,20">
+        <TextBlock Text="MarkdownViewer+" FontSize="20" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level1" />
+        <TextBlock x:Name="VersionText" Margin="0,2,0,10" />
+        <TextBlock TextWrapping="Wrap" Text="Reads Markdown files as finished pages, and saves them as HTML or PDF. It also turns HTML into Markdown. The files you read are never changed." />
+
+        <DockPanel Margin="0,16">
+            <Border DockPanel.Dock="Left" Width="96" Height="96" CornerRadius="12" Margin="0,0,16,0" AutomationProperties.Name="Photo of Dr. Ron Eaglin">
+                <Border.Background><ImageBrush ImageSource="Images/dr-ron-eaglin.jpg" Stretch="UniformToFill" /></Border.Background>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Created by Dr. Ron Eaglin" FontSize="17" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level2" />
+                <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Text="A tool he made for himself, to read the Markdown files he works with every day." />
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+            More about MarkdownViewer+, with help and examples:
+            <Hyperlink NavigateUri="https://softwareplus.ai/markdownviewer/" RequestNavigate="Link_RequestNavigate" ToolTip="Opens MarkdownViewer+'s page on softwareplus.ai in your web browser">softwareplus.ai/markdownviewer</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+            MarkdownViewer+ on the Microsoft Store (updates, ratings and reviews):
+            <Hyperlink NavigateUri="https://apps.microsoft.com/detail/9PBDB6NZSKQQ" RequestNavigate="Link_RequestNavigate" ToolTip="Opens MarkdownViewer+ on the Microsoft Store in your web browser">apps.microsoft.com/detail/9PBDB6NZSKQQ</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+            All of Dr. Ron Eaglin's programs:
+            <Hyperlink NavigateUri="https://softwareplus.ai/#programs" RequestNavigate="Link_RequestNavigate" ToolTip="Opens the list of all Dr. Ron Eaglin's programs on softwareplus.ai">softwareplus.ai</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            Privacy policy:
+            <Hyperlink NavigateUri="https://softwareplus.ai/markdownviewer/privacy/" RequestNavigate="Link_RequestNavigate" ToolTip="Opens MarkdownViewer+'s privacy policy in your web browser">softwareplus.ai/markdownviewer/privacy</Hyperlink>
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,14" Text="Published on the Microsoft Store by Dean Eaglin. Free." />
+        <Button Content="_Close" IsDefault="True" IsCancel="True" HorizontalAlignment="Right" ToolTip="Closes this window (Esc or Enter)" Click="Close_Click" />
+    </StackPanel>
+</Window>

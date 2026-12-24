@@ -1,6 +1,9 @@
 # MarkdownViewer+ — development plan
 
-The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code), 2 (the viewer, with tabs) and 3 (Save As and Print) were built the same day.** ⚠️ Ron: hand-tests 1 and 2 in `MANUAL-TESTING.md`. Phase 4 is next.
+The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code), 2 (the viewer, with tabs) and 3 (Save As and Print) were built the same day.** ⚠️ Ron: hand-tests 1 to 3 in `MANUAL-TESTING.md`. Phase 4 was built the same day. Phase 5, the Store, is next.
+
+**What it is for (Ron, 2026-12-24):** a tool Ron made to read the Markdown files of the active projects (`CLAUDE.md`, plans), all day long. Ron adds
+features as they are needed. So names that repeat in every project must always show which project they are from.
 
 ## How an item is marked
 
@@ -84,9 +87,19 @@ printing on a printer, A4, "only the content" and the two Copy commands in the w
 
 | # | Task | Done when |
 |---|---|---|
-| 4.1 | ⬜ Help menu: Help for this screen (F1), Help on the web, Send feedback, Check for a new version, About (Dr. Ron Eaglin's card, the links) | matches `USABILITY-CHECKLIST.md` 6.3–6.5 and `PROGRAM-RULES.md` |
-| 4.2 | ⬜ UX review of every screen (walkthrough and heuristics), at 150 % scaling and with a screen reader | fixes recorded here |
-| 4.3 | ⬜ `docs/MANUAL-TESTING.md` and `manual-test\MarkdownViewerPlus.exe` | Ron's hand-test |
+| 4.0 | ⚠️ Recent files (Ron, 2026-12-24: "reopen recent files (and a lot of them, as in at least 100)"): 500 are kept, on the start screen and with Ctrl+R; type parts of a name or folder to find one; several open at once | a file read weeks ago is open again in seconds |
+| 4.1 | ⚠️ Built (the web pages it links to come with 5.3). Help menu: Help for this screen (F1), Help on the web, Send feedback, Check for a new version, About (Dr. Ron Eaglin's card, the links) | matches `USABILITY-CHECKLIST.md` 6.3–6.5 and `PROGRAM-RULES.md` |
+| 4.2 | ⚠️ Done by Claude except 150 % scaling and a real screen reader (hand-test 3); findings below. UX review of every screen (walkthrough and heuristics), at 150 % scaling and with a screen reader | fixes recorded here |
+| 4.3 | ⚠️ `docs/MANUAL-TESTING.md` and `manual-test\MarkdownViewerPlus.exe` | Ron's hand-test |
+| 4.4 | ⚠️ The page grows and shrinks with the window (Ron, 2026-12-24: "make sure active viewing page expands when changing screen size"). Saved web pages keep a column of 50rem | maximize, drag, go back |
+
+**UX review, 2026-12-24** (light and dark, normal and smallest window, keyboard only), all fixed: with the keyboard in the page, Alt+F and the
+other menu keys did nothing; the recent list disappeared in the smallest window; the Find box stretched there; `docs\release` did not say which
+project; both Find boxes and the splitter had no name for a screen reader; controls that are off did not say why.
+
+**Blank page after a forced stop, 2026-12-24, fixed:** when the program was stopped by force with a dialog open, the next start showed an empty
+page with no message, and a PDF failed with 0x800700AA ("in use"). The program now tries the page viewer first, uses a second folder
+(`WebView2-2`) when the first is busy, and says so when neither works. The same steps failed 3 of 3 times before and passed 3 of 3 after.
 
 ## Phase 5 — the Microsoft Store
 

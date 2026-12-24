@@ -10,7 +10,8 @@ namespace MarkdownViewerPlus.App;
 /// second copy passes the file's path to the first through a pipe only this Windows user can open, and ends.</summary>
 public static class SingleInstance
 {
-    private static readonly string Name = $"MarkdownViewerPlus-{Environment.UserName}-{Process.GetCurrentProcess().SessionId}";
+    private static readonly string Name = $"MarkdownViewerPlus-{Environment.UserName}-{Process.GetCurrentProcess().SessionId}"
+        + (Environment.GetEnvironmentVariable("MARKDOWNVIEWER_DATA") is { Length: > 0 } ? "-test" : "");
     private static Mutex? _mutex;
 
     /// <summary>True when this is the first copy. Otherwise the files were handed over, unless that failed (then also true:

@@ -1,0 +1,47 @@
+<UserControl x:Class="MarkdownViewerPlus.App.RecentList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button x:Name="ClearButton" DockPanel.Dock="Right" Content="C_lear the list…" Margin="8,0,0,0" Click="Clear_Click" ToolTip="Forgets all the recent files. The files themselves are not deleted" />
+            <TextBlock x:Name="Count" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,4,0" AutomationProperties.LiveSetting="Polite" />
+            <Label Content="Fin_d a recent file:" Target="{Binding ElementName=Typed}" VerticalAlignment="Center" Padding="0,0,8,0" />
+            <TextBox x:Name="Typed" AutomationProperties.Name="Find a recent file" VerticalContentAlignment="Center" TextChanged="Typed_TextChanged" PreviewKeyDown="Typed_KeyDown"
+                     ToolTip="Type parts of the name or folder, in any order, such as: plc plan. Enter opens the one that is marked; the down arrow goes to the list" />
+        </DockPanel>
+        <ListBox x:Name="Files" SelectionMode="Extended" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 HorizontalContentAlignment="Stretch" MouseDoubleClick="Files_DoubleClick" PreviewKeyDown="Files_KeyDown" AutomationProperties.Name="Recent files, newest first">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="_Open" Click="Open_Click" ToolTip="Opens each marked file in a tab (Enter)" />
+                    <MenuItem Header="_Show in folder" Click="Folder_Click" ToolTip="Opens File Explorer with this file selected" />
+                    <MenuItem Header="_Remove from this list" InputGestureText="Del" Click="Remove_Click" ToolTip="Forgets the marked files. The files themselves are not deleted" />
+                </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="4*" />
+                            <ColumnDefinition Width="140" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding Folder}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding When}" TextAlignment="Right" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+                    <Setter Property="ToolTip" Value="{Binding Path}" />
+                    <Setter Property="MinHeight" Value="28" />
+                    <Setter Property="Width" Value="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                    <Setter Property="Padding" Value="10,4" />
+                    <Setter Property="Margin" Value="0" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+    </DockPanel>
+</UserControl>

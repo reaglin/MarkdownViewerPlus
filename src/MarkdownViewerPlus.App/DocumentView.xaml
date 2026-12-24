@@ -37,7 +37,7 @@
                 </ListBox.ItemContainerStyle>
             </ListBox>
         </DockPanel>
-        <GridSplitter x:Name="Splitter" Grid.Column="1" Width="5" HorizontalAlignment="Center" ToolTip="Drag to make the Contents list wider or narrower" />
+        <GridSplitter x:Name="Splitter" AutomationProperties.Name="Width of the contents list" Grid.Column="1" Width="5" HorizontalAlignment="Center" ToolTip="Drag to make the Contents list wider or narrower" />
 
         <wv:WebView2 x:Name="View" Grid.Column="2" AutomationProperties.Name="The document" />
         <TextBox x:Name="SourceText" Grid.Column="2" Visibility="Collapsed" IsReadOnly="True" IsReadOnlyCaretVisible="True" TextWrapping="Wrap" AcceptsReturn="True"

@@ -48,6 +48,7 @@ public static class ViewPage
             <style>
             {SavedPage.Style}
             {SavedPage.DarkStyle}
+            main {"{"} max-width: none; {"}"}  /* the page is as wide as the window; saved pages keep their column */
             .drawing-problem {"{"} display: inline-block; border: 1px dashed var(--quiet); border-radius: 4px; padding: .2em .6em; color: var(--quiet); {"}"}
             :target, h1, h2, h3, h4, h5, h6 {"{"} scroll-margin-top: 1rem; {"}"}
             </style>

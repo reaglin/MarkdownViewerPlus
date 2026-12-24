@@ -13,16 +13,17 @@ public partial class MainWindow : Window
 {
     private const string Program = DocumentView.Program;
 
-    private sealed record RecentRow(string Name, string Folder, string Path);
-
     private DocumentView? _current;
     private bool _arranging;
+    private Dictionary<Control, object>? _needsFile;
     private double _zoom = 1;
 
     public MainWindow()
     {
         InitializeComponent();
         Shortcut(Key.O, ModifierKeys.Control, Open);
+        Shortcut(Key.R, ModifierKeys.Control, ShowRecent);
+        Shortcut(Key.F1, ModifierKeys.None, ShowHelp);
         Shortcut(Key.S, ModifierKeys.Control | ModifierKeys.Shift, () => SaveAsync().Run());
         Shortcut(Key.P, ModifierKeys.Control, () => PrintAsync().Run());
         Shortcut(Key.W, ModifierKeys.Control, () => { if (_current is null) Close(); else CloseTab(_current); });
@@ -42,6 +43,9 @@ public partial class MainWindow : Window
         var settings = Settings.Load();
         ContentsItem.IsChecked = settings.ShowContents;
         CheckTheme(settings.Theme);
+        StartRecent.Chosen += paths => OpenRecentAsync(paths).Run();
+        Loaded += (_, _) => { if (_current is null && StartRecent.HasFiles) StartRecent.FocusSearch(); };
+        PreviewKeyDown += MenuKeys;
         Arrange();
         Closed += (_, _) => { foreach (var document in OpenDocuments) document.Close(); };
     }
@@ -51,6 +55,21 @@ public partial class MainWindow : Window
         var command = new RoutedCommand();
         CommandBindings.Add(new CommandBinding(command, (_, _) => action()));
         InputBindings.Add(new KeyBinding(command, key, modifiers));
+    }
+
+    /// <summary>Alt+F, Alt+H and F10 open the menus from inside the page too: the page takes these keys, and Windows' own handling never sees them.</summary>
+    private void MenuKeys(object sender, KeyEventArgs e)
+    {
+        if (e.OriginalSource is not Microsoft.Web.WebView2.Wpf.WebView2) return;
+        // The page passes a key on as itself, not as Key.System with a SystemKey.
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        var items = MainMenu.Items.OfType<MenuItem>().ToList();
+        var item = key == Key.F10 && Keyboard.Modifiers == ModifierKeys.None ? items[0]
+            : Keyboard.Modifiers == ModifierKeys.Alt ? items.Find(m => ((string)m.Header).Contains("_" + key, StringComparison.OrdinalIgnoreCase)) : null;
+        if (item is null) return;
+        e.Handled = true;
+        item.Focus();
+        if (key != Key.F10) item.IsSubmenuOpen = true;
     }
 
     private List<FileTab> OpenTabs => Tabs.Items.Cast<FileTab>().ToList();
@@ -83,16 +102,10 @@ public partial class MainWindow : Window
     private FileTab? FindTab(string path) =>
         OpenTabs.FirstOrDefault(d => string.Equals(d.FilePath, path, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Two files with one name (README.md is everywhere) also show their folders.</summary>
     private void NameTabs()
     {
         var tabs = OpenTabs;
-        foreach (var tab in tabs)
-        {
-            var name = Path.GetFileName(tab.FilePath)!;
-            var twin = tabs.Any(d => d != tab && string.Equals(Path.GetFileName(d.FilePath), name, StringComparison.OrdinalIgnoreCase));
-            tab.Rename(twin ? $"{name} — {Path.GetFileName(Path.GetDirectoryName(tab.FilePath))}" : name);
-        }
+        foreach (var (tab, title) in tabs.Zip(FileNames.Distinguish(tabs.ConvertAll(t => t.FilePath!)))) tab.Rename(title);
     }
 
     private void Document_Changed(DocumentView document)
@@ -131,7 +144,7 @@ public partial class MainWindow : Window
         document.Close();
         NameTabs();
         Arrange();
-        if (_current is null) StartOpen.Focus();
+        if (_current is null) { if (StartRecent.HasFiles) StartRecent.FocusSearch(); else StartOpen.Focus(); }
     }
 
     private void NextTab(int step)
@@ -170,21 +183,7 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog(this) == true) OpenFilesAsync(dialog.FileNames).Run();
     }
 
-    private void Sample_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            var folder = Path.Combine(Settings.Folder, "Sample");
-            Directory.CreateDirectory(folder);
-            var path = Path.Combine(folder, "Welcome.md");
-            File.WriteAllBytes(path, DocumentView.Resource("Welcome.md"));
-            OpenFilesAsync([path]).Run();
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Tell($"The sample could not be opened.\n\nDetails for support: {ex.Message}");
-        }
-    }
+    private void Sample_Click(object sender, RoutedEventArgs e) => ShowOwnFileAsync("Welcome.md").Run();
 
     // ---- What shows -------------------------------------------------------------------------------------------------
 
@@ -194,10 +193,15 @@ public partial class MainWindow : Window
         _arranging = true;
         var document = _current;
         var open = document is not null;
-        Title = open ? $"{Path.GetFileName(document!.FilePath)} — {Program}" : Program;
+        Title = open ? $"{Path.GetFileName(document!.FilePath)} — {FileNames.Tail(document.FilePath!, 2)} — {Program}" : Program;
         StartPanel.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
         Tabs.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        if (!open) FillRecent();
+        if (!open)
+        {
+            StartRecent.Fill();
+            // Someone who has files knows the program, and the list needs the room.
+            StartIntro.Visibility = StartRecent.HasFiles ? Visibility.Collapsed : Visibility.Visible;
+        }
 
         PathText.Text = open ? document!.FilePath : "No file is open";
         PathText.ToolTip = document?.FilePath;
@@ -208,14 +212,16 @@ public partial class MainWindow : Window
         PageButton.IsChecked = document?.ShowsSource != true;
         SourceButton.IsChecked = document?.ShowsSource == true;
 
-        foreach (var control in new Control[] { PageButton, SourceButton, FindBox, FindNextButton, FindItem, FindNextItem, RefreshItem, FolderItem,
-                     SaveButton, SaveItem, PrintItem, CopyHtmlItem, CopyMarkdownItem, CloseTabItem })
-            control.IsEnabled = open;
+        // A control that is off says why.
+        foreach (var control in _needsFile ??= new Control[] { PageButton, SourceButton, FindBox, FindNextButton, FindItem, FindNextItem, RefreshItem, FolderItem,
+                     SaveButton, SaveItem, PrintItem, CopyHtmlItem, CopyMarkdownItem, CloseTabItem }.ToDictionary(c => c, c => c.ToolTip))
+        {
+            control.Key.IsEnabled = open;
+            control.Key.ToolTip = open ? control.Value : "Open a file first";
+        }
         var back = document?.CanGoBack == true;
         BackButton.IsEnabled = back;
         BackButton.ToolTip = back ? "Go back to where you were before you followed a link (Alt+Left)" : "Nothing to go back to: you have not followed a link in this tab yet";
-        FindNextButton.ToolTip = open ? "Go to the next place the words appear (F3)" : "Open a file first";
-        SaveButton.ToolTip = open ? "Save this document as a web page (HTML), a PDF or Markdown (Ctrl+Shift+S). The file you are reading is not changed" : "Open a file first";
         _arranging = false;
     }
 
@@ -330,31 +336,77 @@ public partial class MainWindow : Window
 
     // ---- Recent files, drop, closing ----------------------------------------------------------------------------------
 
-    private void FillRecent()
-    {
-        var recent = Settings.Load().Recent;
-        RecentList.ItemsSource = recent.Select(p => new RecentRow(Path.GetFileName(p), Path.GetDirectoryName(p) ?? "", p)).ToList();
-        RecentPanel.Visibility = recent.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
-    }
-
     private void FileMenu_Opened(object sender, RoutedEventArgs e)
     {
         if (e.OriginalSource != sender) return;   // the Recent files submenu opening
         RecentMenu.Items.Clear();
-        foreach (var path in Settings.Load().Recent)
+        var paths = Settings.Recent.Load().Take(15).Select(r => r.Path).ToList();
+        foreach (var (path, folder) in paths.Zip(FileNames.ShortFolders(paths)))
         {
             // Two underscores show one; a single one would be taken for an access key.
-            var item = new MenuItem { Header = Path.GetFileName(path).Replace("_", "__"), ToolTip = path };
-            item.Click += (_, _) => OpenFilesAsync([path]).Run();
+            var item = new MenuItem { Header = $"{Path.GetFileName(path)} — {folder}".Replace("_", "__"), ToolTip = path };
+            item.Click += (_, _) => OpenRecentAsync([path]).Run();
             RecentMenu.Items.Add(item);
         }
-        RecentMenu.IsEnabled = RecentMenu.Items.Count > 0;
+        if (paths.Count > 0) RecentMenu.Items.Add(new Separator());
+        var all = new MenuItem { Header = "_All recent files…", InputGestureText = "Ctrl+R", ToolTip = "Find a file in the whole list" };
+        all.Click += (_, _) => ShowRecent();
+        RecentMenu.Items.Add(all);
     }
 
-    private void Recent_Click(object sender, RoutedEventArgs e)
+    private void AllRecent_Click(object sender, RoutedEventArgs e) => ShowRecent();
+
+    private void ShowRecent()
     {
-        if (((FrameworkContentElement)sender).DataContext is RecentRow row) OpenFilesAsync([row.Path]).Run();
+        var window = new RecentWindow(this);
+        if (window.ShowDialog() == true) OpenRecentAsync(window.Paths).Run();
     }
+
+    /// <summary>Opens files from the list. One that is gone can be taken off it.</summary>
+    private async Task OpenRecentAsync(IReadOnlyList<string> paths)
+    {
+        var there = await Task.Run(() => paths.Where(File.Exists).ToList());
+        var gone = paths.Except(there).ToList();
+        if (gone.Count > 0 && MessageBox.Show(this, $"{(gone.Count == 1 ? "This file is" : "These files are")} no longer there. {(gone.Count == 1 ? "It" : "They")} may have been moved, renamed or deleted, or the drive is not connected.\n\n" +
+                $"{string.Join('\n', gone.Take(12))}{(gone.Count > 12 ? "\n…" : "")}\n\nTake {(gone.Count == 1 ? "it" : "them")} off the list of recent files?", $"{Program} — Recent files",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+        {
+            Settings.Recent.Remove(gone);
+            if (_current is null) StartRecent.Fill();
+        }
+        await OpenFilesAsync(there);
+    }
+
+    // ---- Help ---------------------------------------------------------------------------------------------------------
+
+    private void Help_Click(object sender, RoutedEventArgs e) => ShowHelp();
+
+    /// <summary>The help is a Markdown file, shown in a tab at the part about what is on the screen.</summary>
+    private void ShowHelp() =>
+        ShowOwnFileAsync("MarkdownViewer+ help.md", _current is null ? "opening-files" : _current.ShowsSource ? "the-source" : "reading-a-document").Run();
+
+    private async Task ShowOwnFileAsync(string name, string? place = null)
+    {
+        var path = Path.Combine(Settings.Folder, "Help", name);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            if (FindTab(path) is null) File.WriteAllBytes(path, DocumentView.Resource(name));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Tell($"This could not be opened.\n\nDetails for support: {ex.Message}");
+            return;
+        }
+        await OpenFilesAsync([path]);
+        if (place is not null && FindTab(path) is { } tab) tab.Document.GoTo(place);
+    }
+
+    private void WebHelp_Click(object sender, RoutedEventArgs e) => DocumentView.OpenInBrowser(this, "https://softwareplus.ai/markdownviewer/");
+    private void Feedback_Click(object sender, RoutedEventArgs e) =>
+        DocumentView.OpenInBrowser(this, $"https://softwareplus.ai/feedback/?program=markdownviewer&version={StoreUpdates.CurrentVersion}");
+    private void Update_Click(object sender, RoutedEventArgs e) => StoreUpdates.CheckAsync(this).Run();
+    private void About_Click(object sender, RoutedEventArgs e) => new AboutWindow(this).ShowDialog();
 
     private void Window_DragOver(object sender, DragEventArgs e)
     {

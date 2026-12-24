@@ -39,8 +39,8 @@ One window, with the open files as tabs (Ron, 2026-12-24). A link to another doc
 +------------------+----------------------------------------------------------+
 | Contents         |                                                          |
 |  Introduction    |   Introduction                                           |
-|  Installing      |   The file, shown as a finished page, in a column of     |
-|    Windows       |   comfortable width.                                     |
+|  Installing      |   The file, shown as a finished page, as wide as the     |
+|    Windows       |   window (Ron, 2026-12-24).                              |
 |  Questions       |                                                          |
 +------------------+----------------------------------------------------------+
 | C:\Notes\readme.md                     Updated 10:42    1,240 words    100% |
@@ -150,6 +150,7 @@ version, and links that open the browser. The privacy policy (`softwareplus.ai/m
 | D11 | Free | Ron, 2026-12-24 |
 | D12 | Store identity as in §8 | Ron, 2026-12-24 |
 | D13 | The open files are tabs in one window | Ron, 2026-12-24 |
+| D14 | 500 recent files, found by parts of their name or folder | Ron asked for at least 100, 2026-12-24 |
 
 ## 8. The Microsoft Store identity
 
