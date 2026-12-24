@@ -39,6 +39,7 @@ public partial class DocumentView : UserControl
 
     private bool _active;
     private bool _navigateLater;
+    private bool _focusWhenReady;
     private double _zoom = 1;
     private TaskCompletionSource<Drawings>? _drawing;
 
@@ -85,6 +86,14 @@ public partial class DocumentView : UserControl
         _watcher?.Dispose();
         _changed.Stop();
         View.Dispose();
+    }
+
+    /// <summary>Gives the keyboard to the page or the source, so that arrows and Page Down scroll it.</summary>
+    public void FocusContent()
+    {
+        if (ShowsSource) SourceText.Focus();
+        else if (View.CoreWebView2 is not null) View.Focus();
+        else _focusWhenReady = true;
     }
 
     public void ShowSource(bool source)
@@ -337,6 +346,8 @@ public partial class DocumentView : UserControl
         if (root.TryGetProperty("ready", out _))
         {
             _ready = true;
+            if (_focusWhenReady && _active && Window.GetWindow(this)?.IsActive == true) View.Focus();
+            _focusWhenReady = false;
             if (_goTo is not null) GoTo(_goTo);
             else if (_restoreTop > 0) Post(new { top = _restoreTop });
             _goTo = null;

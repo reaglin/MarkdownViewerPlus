@@ -111,6 +111,10 @@ public partial class MainWindow : Window
         {
             chosen.SetZoom(_zoom);
             chosen.SetActive(true);
+            // The keyboard follows the tab. Otherwise it stays in the page that was just hidden, and keys are lost there.
+            // Someone moving along the tabs with the arrow keys, or typing in Find, keeps the keyboard where it is.
+            if (!Tabs.IsKeyboardFocusWithin && !FindBox.IsKeyboardFocusWithin)
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () => { if (chosen == _current) chosen.FocusContent(); });
             Tabs.ScrollIntoView(Tabs.SelectedItem);
         }
         Arrange();
