@@ -1,0 +1,49 @@
+<UserControl x:Class="MarkdownViewerPlus.App.DocumentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <DockPanel>
+    <Border x:Name="NoticeBar" DockPanel.Dock="Top" Visibility="Collapsed" Padding="12,8" BorderThickness="0,1" BorderBrush="Gray">
+        <DockPanel>
+            <Button x:Name="NoticeButton" DockPanel.Dock="Right" Margin="12,0,0,0" Click="Notice_Click" />
+            <TextBlock x:Name="NoticeText" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+    </Border>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ContentsColumn" Width="240" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <DockPanel x:Name="ContentsPanel">
+            <TextBlock DockPanel.Dock="Top" Text="Contents" FontWeight="SemiBold" Margin="14,8,8,6" AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock x:Name="NoHeadings" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="14,0,8,0" Visibility="Collapsed"
+                       Text="This document has no headings, so there is nothing to list here." />
+            <ListBox x:Name="ContentsList" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Contents: the document's headings"
+                     SelectionChanged="Contents_SelectionChanged" PreviewMouseLeftButtonUp="Contents_MouseUp" ToolTip="Click a heading to go to it">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Text}" Margin="{Binding Indent}" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Text}" />
+                        <Setter Property="MinHeight" Value="28" />
+                        <Setter Property="Padding" Value="12,4" />
+                        <Setter Property="Margin" Value="4,0" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+        </DockPanel>
+        <GridSplitter x:Name="Splitter" Grid.Column="1" Width="5" HorizontalAlignment="Center" ToolTip="Drag to make the Contents list wider or narrower" />
+
+        <wv:WebView2 x:Name="View" Grid.Column="2" AutomationProperties.Name="The document" />
+        <TextBox x:Name="SourceText" Grid.Column="2" Visibility="Collapsed" IsReadOnly="True" IsReadOnlyCaretVisible="True" TextWrapping="Wrap" AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Mono, Consolas" BorderThickness="0" Padding="16" IsInactiveSelectionHighlightEnabled="True"
+                 SelectionBrush="#FFB000" SelectionOpacity="0.45" AutomationProperties.Name="The text of the file, read only"
+                 PreviewKeyDown="Source_PreviewKeyDown" />
+        </Grid>
+    </DockPanel>
+</UserControl>

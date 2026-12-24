@@ -1,4 +1,5 @@
 using System.Net;
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
 namespace MarkdownViewerPlus.Core;
@@ -28,12 +29,7 @@ public static class ViewPage
             if (SavedPage.IsWeb(source))
             {
                 fromWeb++;
-                if (showWebPictures) continue;
-                var box = document.CreateElement("span");
-                box.ClassName = "web-picture";
-                var alt = img.GetAttribute("alt");
-                box.TextContent = string.IsNullOrWhiteSpace(alt) ? "Picture from the web" : $"Picture from the web: {alt}";
-                img.Replace(box);
+                if (!showWebPictures) Hide(img);
             }
             else if (!source.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
                 img.SetAttribute("src", PictureUrl + Uri.EscapeDataString(source));
@@ -51,7 +47,8 @@ public static class ViewPage
             <title>{WebUtility.HtmlEncode(page.Title ?? "")}</title>
             <style>
             {SavedPage.Style}
-            .web-picture, .drawing-problem {"{"} display: inline-block; border: 1px dashed var(--quiet); border-radius: 4px; padding: .2em .6em; color: var(--quiet); {"}"}
+            {SavedPage.DarkStyle}
+            .drawing-problem {"{"} display: inline-block; border: 1px dashed var(--quiet); border-radius: 4px; padding: .2em .6em; color: var(--quiet); {"}"}
             :target, h1, h2, h3, h4, h5, h6 {"{"} scroll-margin-top: 1rem; {"}"}
             </style>
             </head>
@@ -64,5 +61,15 @@ public static class ViewPage
             </html>
             """;
         return new Prepared(html, fromWeb, words);
+    }
+
+    /// <summary>Puts a labelled box where a picture from the web would be.</summary>
+    internal static void Hide(IElement img)
+    {
+        var box = img.Owner!.CreateElement("span");
+        box.ClassName = "web-picture";
+        var alt = img.GetAttribute("alt");
+        box.TextContent = string.IsNullOrWhiteSpace(alt) ? "Picture from the web" : $"Picture from the web: {alt}";
+        img.Replace(box);
     }
 }

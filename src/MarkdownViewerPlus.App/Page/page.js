@@ -13,6 +13,9 @@
     element.after(note);
   }
 
+  const formulas = [];   // the drawn ones, null where there is a mistake
+  const diagrams = [];   // the diagrams' sources
+
   function drawFormulas() {
     for (const element of main.querySelectorAll('.math')) {
       const text = element.textContent.trim();
@@ -20,7 +23,9 @@
       const source = text.slice(2, -2).trim();
       try {
         element.innerHTML = katex.renderToString(source, { output: 'mathml', displayMode: block });
+        formulas.push(element.innerHTML);
       } catch (error) {
+        formulas.push(null);
         element.textContent = block ? `$$${source}$$` : `$${source}$`;
         problem(element, 'formula', error, !block);
       }
@@ -33,6 +38,7 @@
     let number = 0;
     for (const code of main.querySelectorAll('code.language-mermaid')) {
       const source = code.textContent;
+      diagrams.push(source);
       const pre = code.parentElement;
       try {
         const { svg } = await mermaid.render(`mdv-diagram-${++number}`, source);
@@ -44,6 +50,16 @@
         problem(pre, 'diagram', error);
       }
     }
+  }
+
+  // For a saved page: the diagrams again, in light colors, whatever the window's colors are.
+  async function drawForSaving() {
+    const drawn = [];
+    if (window.mermaid) mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'default' });
+    for (const [index, source] of diagrams.entries()) {
+      try { drawn.push((await mermaid.render(`mdv-saved-${index + 1}`, source)).svg); } catch { drawn.push(null); }
+    }
+    send({ drawn: { formulas, diagrams: drawn } });
   }
 
   document.addEventListener('click', event => {
@@ -74,7 +90,8 @@
       const target = document.getElementById(place) ?? document.getElementById(place.toLowerCase());
       if (target) target.scrollIntoView(); else if (place === '' || place === 'top') scrollTo(0, 0);
       send({ found: !!target || place === '' || place === 'top', place });
-    } else if (event.data.top !== undefined) scrollTo(0, event.data.top);
+    } else if (event.data.draw) drawForSaving();
+    else if (event.data.top !== undefined) scrollTo(0, event.data.top);
   });
 
   (async () => {

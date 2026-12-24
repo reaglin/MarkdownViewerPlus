@@ -11,5 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="page.css" LogicalName="page.css" />
+    <EmbeddedResource Include="page-dark.css" LogicalName="page-dark.css" />
   </ItemGroup>
 </Project>

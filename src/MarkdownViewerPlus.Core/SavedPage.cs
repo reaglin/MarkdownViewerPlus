@@ -7,6 +7,20 @@ namespace MarkdownViewerPlus.Core;
 
 public sealed record SavedHtml(string Html, IReadOnlyList<string> Notes);
 
+/// <summary>The formulas (MathML) and diagrams (SVG) as the page view drew them, in the document's order. One that has
+/// a mistake in it is null, and its source stays.</summary>
+public sealed record Drawings(IReadOnlyList<string?> Formulas, IReadOnlyList<string?> Diagrams);
+
+public enum PageUse
+{
+    /// <summary>An HTML file: light and dark, and pictures from the web stay links to the web.</summary>
+    File,
+    /// <summary>A PDF or paper: light only, with the pictures from the web that the person chose to show.</summary>
+    PaperWithWebPictures,
+    /// <summary>A PDF or paper when the pictures from the web were not shown: nothing is fetched for it.</summary>
+    Paper,
+}
+
 /// <summary>Writes the page as an HTML file: a complete page with its style and pictures inside, or only the content.</summary>
 public static class SavedPage
 {
@@ -18,12 +32,64 @@ public static class SavedPage
         [".webp"] = "image/webp", [".svg"] = "image/svg+xml", [".bmp"] = "image/bmp", [".ico"] = "image/x-icon", [".avif"] = "image/avif",
     };
 
-    public static string Style { get; } = ReadStyle();
+    public static string Style { get; } = ReadStyle("page.css");
+    public static string DarkStyle { get; } = ReadStyle("page-dark.css");
 
-    public static string ContentOnly(string bodyHtml) => bodyHtml.Trim() + "\n";
+    public static bool HasDrawings(string bodyHtml)
+    {
+        var document = new HtmlParser().ParseDocument(bodyHtml);
+        return document.QuerySelector(".math, code.language-mermaid") is not null;
+    }
+
+    /// <summary>Puts the drawn formulas and diagrams into the page, each with its source inside it, so that
+    /// <see cref="HtmlToMarkdown"/> can turn the saved page back.</summary>
+    public static string WithDrawings(string bodyHtml, Drawings drawings)
+    {
+        var document = new HtmlParser().ParseDocument(bodyHtml);
+        foreach (var (element, drawn) in document.QuerySelectorAll(".math").Zip(drawings.Formulas).ToList())
+        {
+            if (drawn is null) continue;
+            element.InnerHtml = drawn;
+            Scrub(element);
+        }
+        foreach (var (code, drawn) in document.QuerySelectorAll("code.language-mermaid").Zip(drawings.Diagrams).ToList())
+        {
+            if (drawn is null) continue;
+            var figure = document.CreateElement("figure");
+            figure.SetAttribute("data-mermaid", code.TextContent);
+            figure.InnerHtml = drawn;
+            Scrub(figure);
+            (code.ParentElement!.LocalName == "pre" ? code.ParentElement : code).Replace(figure);
+        }
+        return document.Body!.InnerHtml;
+    }
+
+    /// <summary>The drawing programs already refuse scripts. A saved file leaves this program's protection, so check again.</summary>
+    private static void Scrub(IElement drawing)
+    {
+        foreach (var element in drawing.QuerySelectorAll("*").ToList())
+        {
+            if (element.LocalName is "script" or "iframe" or "object" or "embed") { element.Remove(); continue; }
+            foreach (var attribute in element.Attributes.ToList())
+            {
+                var link = attribute.LocalName == "href" && !attribute.Value.StartsWith('#')
+                    && !attribute.Value.StartsWith("http:", StringComparison.OrdinalIgnoreCase) && !attribute.Value.StartsWith("https:", StringComparison.OrdinalIgnoreCase);
+                if (link || attribute.Name.StartsWith("on", StringComparison.OrdinalIgnoreCase)) element.RemoveAttribute(attribute.Name);
+            }
+        }
+    }
+
+    public static SavedHtml ContentOnly(string bodyHtml)
+    {
+        var pictures = new HtmlParser().ParseDocument(bodyHtml).QuerySelectorAll("img[src]")
+            .Count(i => i.GetAttribute("src") is { } s && !IsWeb(s) && !s.StartsWith("data:", StringComparison.OrdinalIgnoreCase));
+        string[] notes = pictures == 0 ? [] :
+            [$"{(pictures == 1 ? "1 picture is a file" : $"{pictures} pictures are files")} on this computer. Only {(pictures == 1 ? "its name is" : "their names are")} in the content, so add {(pictures == 1 ? "it" : "them")} yourself where you paste it."];
+        return new SavedHtml(bodyHtml.Trim() + "\n", notes);
+    }
 
     /// <param name="folder">The document's folder, where its pictures are looked for.</param>
-    public static SavedHtml Complete(string bodyHtml, string title, string? folder)
+    public static SavedHtml Complete(string bodyHtml, string title, string? folder, PageUse use = PageUse.File)
     {
         var document = new HtmlParser().ParseDocument(bodyHtml);
         var notes = new List<string>();
@@ -32,7 +98,12 @@ public static class SavedPage
         {
             var source = img.GetAttribute("src")!;
             if (source.StartsWith("data:", StringComparison.OrdinalIgnoreCase)) continue;
-            if (IsWeb(source)) { fromWeb++; continue; }
+            if (IsWeb(source))
+            {
+                fromWeb++;
+                if (use == PageUse.Paper) ViewPage.Hide(img);
+                continue;
+            }
 
             var path = FindPicture(source, folder);
             if (path is null) { notes.Add($"The picture \"{source}\" was not found, so it is missing from the page."); continue; }
@@ -45,7 +116,9 @@ public static class SavedPage
                 notes.Add($"The picture \"{source}\" could not be read, so it is missing from the page.");
             }
         }
-        if (fromWeb > 0)
+        if (fromWeb > 0 && use == PageUse.Paper)
+            notes.Add($"{(fromWeb == 1 ? "1 picture from the web is" : $"{fromWeb} pictures from the web are")} not in it, because you have not shown {(fromWeb == 1 ? "it" : "them")}. Show the pictures first, then save again.");
+        else if (fromWeb > 0 && use == PageUse.File)
             notes.Add($"{(fromWeb == 1 ? "1 picture is" : $"{fromWeb} pictures are")} on the web, so the page needs the internet to show {(fromWeb == 1 ? "it" : "them")}.");
 
         var html = $"""
@@ -54,9 +127,11 @@ public static class SavedPage
             <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https: http:">
             <title>{WebUtility.HtmlEncode(title)}</title>
             <style>
             {Style}
+            {(use == PageUse.File ? DarkStyle + "\n@media (prefers-color-scheme: dark) { figure[data-mermaid] { background: #fff; padding: 1em; border-radius: 6px; } }" : "")}
             </style>
             </head>
             <body>
@@ -104,9 +179,9 @@ public static class SavedPage
         source.StartsWith("http:", StringComparison.OrdinalIgnoreCase) || source.StartsWith("https:", StringComparison.OrdinalIgnoreCase)
         || source.StartsWith("//", StringComparison.Ordinal);
 
-    private static string ReadStyle()
+    private static string ReadStyle(string name)
     {
-        using var reader = new StreamReader(typeof(SavedPage).Assembly.GetManifestResourceStream("page.css")!, Encoding.UTF8);
+        using var reader = new StreamReader(typeof(SavedPage).Assembly.GetManifestResourceStream(name)!, Encoding.UTF8);
         return reader.ReadToEnd().Trim();
     }
 }

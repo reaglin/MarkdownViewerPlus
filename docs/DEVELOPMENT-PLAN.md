@@ -1,6 +1,6 @@
 # MarkdownViewer+ — development plan
 
-The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code) and 2 (the viewer) were built the same day.** ⚠️ Ron: hand-test 1 in `MANUAL-TESTING.md`. Phase 3, Save As, is next.
+The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code), 2 (the viewer, with tabs) and 3 (Save As and Print) were built the same day.** ⚠️ Ron: hand-tests 1 and 2 in `MANUAL-TESTING.md`. Phase 4 is next.
 
 ## How an item is marked
 
@@ -53,7 +53,7 @@ thousands of identical headings, which the program now numbers itself. The try-o
 ## Phase 2 — the viewer
 
 ⚠️ here means built and tried by driving the real window: opening, links and Back, Find, refresh after a save, a deleted file, light
-and dark, pictures from the web, and the keyboard with the focus in the page. 63 tests pass (they cover the core, not the window).
+and dark, pictures from the web, and the keyboard with the focus in the page. The tests cover the core, not the window.
 Not tried: dragging files in, opening the browser, changing colors in an open window, Ctrl+wheel; they are in hand-test 1.
 
 | # | Task | Done when |
@@ -65,15 +65,20 @@ Not tried: dragging files in, opening the browser, changing colors in an open wi
 | 2.5 | ⚠️ Refresh when the file changes on disk, keeping the place; a deleted file is explained | works with editors that save by replacing the file |
 | 2.6 | ⚠️ Pictures from the web after a single click | nothing goes to the network before the click |
 | 2.7 | ⚠️ Draw formulas (KaTeX) and diagrams (Mermaid), in light and dark, with no internet | a mistake in one shows its source and a message; a script in the document never runs |
+| 2.8 | ⚠️ Tabs (Ron, 2026-12-24: "a tabbed file list at the top so we can open multiple files at the same time in different tabs"): every file opens in a tab, also one double-clicked in File Explorer while the program runs; an open file comes to the front; files with one name show their folders | several files open, switch and close by mouse and keyboard |
 
 ## Phase 3 — Save As
 
+⚠️ here means built and tried in the real window: web page, PDF (Letter) and Markdown saved, from a light and a dark window; a web
+page made from Markdown turned back with its formulas and diagrams; saving over an open file refused. 67 tests pass. Not tried:
+printing on a printer, A4, "only the content" and the two Copy commands in the window; they are in hand-test 2.
+
 | # | Task | Done when |
 |---|---|---|
-| 3.1 | ⬜ Save As… with its types; Web page, with formulas and diagrams already drawn; Copy as HTML | the saved page looks like the window in a browser, offline, and has no scripts |
-| 3.2 | ⬜ Open HTML; Save As Markdown, with a preview; Copy as Markdown | the file being viewed cannot be overwritten |
-| 3.3 | ⬜ The result: where it was saved, Open it, Show in folder, what was not carried over | |
-| 3.4 | ⬜ Save As PDF, and Print | light colours; tables, code and diagrams not cut off at the page edge |
+| 3.1 | ⚠️ Save As… with its types; Web page, with formulas and diagrams already drawn; Copy as HTML | the saved page looks like the window in a browser, offline, and has no scripts |
+| 3.2 | ⚠️ Open HTML; Save As Markdown, with a preview; Copy as Markdown | the file being viewed cannot be overwritten |
+| 3.3 | ⚠️ The result: where it was saved, Open it, Show in folder, what was not carried over | |
+| 3.4 | ⚠️ Save As PDF, and Print | light colours; tables, code and diagrams not cut off at the page edge |
 
 ## Phase 4 — the family's rules, usability and hand-testing
 

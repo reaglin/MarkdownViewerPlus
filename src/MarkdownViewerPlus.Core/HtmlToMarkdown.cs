@@ -7,7 +7,11 @@ using ReverseMarkdown;
 
 namespace MarkdownViewerPlus.Core;
 
-public sealed record MarkdownResult(string Markdown, IReadOnlyList<string> Notes);
+public sealed record MarkdownResult(string Markdown, IReadOnlyList<string> Notes)
+{
+    /// <summary>Pictures that were inside the web page, to be written beside the Markdown file: each path as the Markdown names it.</summary>
+    public IReadOnlyList<(string Path, byte[] Bytes)> Pictures { get; init; } = [];
+}
 
 /// <summary>Turns HTML into GitHub-style Markdown. ReverseMarkdown does the ordinary parts. What it cannot do
 /// (formulas, diagrams, note boxes, definition lists) is converted here first and stands in the page as a one-word
@@ -19,7 +23,9 @@ public sealed partial class HtmlToMarkdown
 
     private HtmlToMarkdown() { }
 
-    public static MarkdownResult Convert(string html)
+    /// <param name="pictureFolder">The folder's name for pictures that are inside the page itself. As code in the Markdown
+    /// they would be lines of a hundred thousand letters. Null leaves them out, with a note.</param>
+    public static MarkdownResult Convert(string html, string? pictureFolder = null)
     {
         var original = new HtmlParser().ParseDocument(html);
         var notes = LossReport.ActiveContent(original).Concat(LossReport.MarkdownLimits(original)).ToList();
@@ -27,10 +33,41 @@ public sealed partial class HtmlToMarkdown
 
         // <head> holds the title and styles, which are not the document's text.
         var document = HtmlCleaner.Clean(original.Body?.InnerHtml ?? "");
+        var pictures = TakePictures(document, pictureFolder, notes);
         var markdown = new HtmlToMarkdown().Block(document.Body!);
         markdown = OneBlankLine(markdown).Trim('\n');
-        return new MarkdownResult(markdown.Length == 0 ? "" : markdown + "\n", notes);
+        return new MarkdownResult(markdown.Length == 0 ? "" : markdown + "\n", notes) { Pictures = pictures };
     }
+
+    private static List<(string, byte[])> TakePictures(IDocument document, string? folder, List<string> notes)
+    {
+        var pictures = new List<(string, byte[])>();
+        var leftOut = 0;
+        foreach (var img in document.QuerySelectorAll("img[src^='data:' i]").ToList())
+        {
+            var data = DataPicture().Match(img.GetAttribute("src")!);
+            var bytes = new byte[data.Success ? data.Groups[2].Length : 0];
+            if (folder is not null && data.Success && System.Convert.TryFromBase64String(data.Groups[2].Value, bytes, out var length))
+            {
+                var type = data.Groups[1].Value.ToLowerInvariant() switch { "jpeg" => "jpg", "svg+xml" => "svg", "x-icon" => "ico", var t => t };
+                var path = $"{folder}/picture-{pictures.Count + 1}.{type}";
+                pictures.Add((path, bytes[..length]));
+                img.SetAttribute("src", path.Replace(" ", "%20"));
+                continue;
+            }
+            leftOut++;
+            if (img.GetAttribute("alt") is { Length: > 0 } alt) img.Replace(document.CreateTextNode($"[Picture: {alt}]"));
+            else img.Remove();
+        }
+        if (pictures.Count > 0)
+            notes.Add($"{(pictures.Count == 1 ? "1 picture that was inside the page is" : $"{pictures.Count} pictures that were inside the page are")} in the folder \"{folder}\" beside the new file. Keep them together.");
+        if (leftOut > 0)
+            notes.Add($"{(leftOut == 1 ? "1 picture that is inside the page itself was" : $"{leftOut} pictures that are inside the page itself were")} left out.");
+        return pictures;
+    }
+
+    [GeneratedRegex(@"^\s*data:image/(png|jpeg|gif|webp|svg\+xml|bmp|x-icon|avif);base64,([A-Za-z0-9+/=]+)\s*$", RegexOptions.IgnoreCase)]
+    private static partial Regex DataPicture();
 
     /// <summary>A saved page holds formulas and diagrams already drawn. Their source is inside them; put it back in
     /// the form Markdig writes, before the cleaner removes the drawing.</summary>

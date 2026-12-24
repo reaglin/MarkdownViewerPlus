@@ -29,12 +29,13 @@ properly; and teachers and writers who move text between Markdown and web pages.
 
 ## 3. The window
 
-One window, one document. A second file opens in its own window.
+One window, with the open files as tabs (Ron, 2026-12-24). A link to another document opens in the same tab, with Back.
 
 ```
 +-----------------------------------------------------------------------------+
-| File   Edit   View   Help                                                   |
-| [Open...]  [Back]  | (•) Page ( ) Source |  [Save As...]       Find [_____] |
+| File   Edit   View                                                          |
+| [ readme.md x ]  notes.md x   index.html x                                  |
+| [Open...]  [Save As...]  [Back]  (•) Page ( ) Source       Find [____] Next |
 +------------------+----------------------------------------------------------+
 | Contents         |                                                          |
 |  Introduction    |   Introduction                                           |
@@ -42,7 +43,7 @@ One window, one document. A second file opens in its own window.
 |    Windows       |   comfortable width.                                     |
 |  Questions       |                                                          |
 +------------------+----------------------------------------------------------+
-| C:\Notes\readme.md      Updated 10:42      1,240 words                 100% |
+| C:\Notes\readme.md                     Updated 10:42    1,240 words    100% |
 +-----------------------------------------------------------------------------+
 ```
 
@@ -59,7 +60,8 @@ inside the file, so it can be emailed; the window says how large that makes it. 
 diagrams are saved already drawn, so the file needs no scripts and no internet, with their source kept inside so the page
 can be turned back into Markdown.
 
-**HTML → Markdown.** GitHub-style Markdown. A preview of the Markdown is shown before it is saved. Scripts and styles are left out.
+**HTML → Markdown.** GitHub-style Markdown. A preview of the Markdown is shown before it is saved. Scripts and styles are left out. Pictures that
+are inside the page become files in a folder beside the Markdown file.
 
 **PDF.** The page as shown, always in the light colours, with the paper size to choose (Letter by default).
 
@@ -147,6 +149,7 @@ version, and links that open the browser. The privacy policy (`softwareplus.ai/m
 | D10 | Formulas and diagrams are drawn, in 1.0 | Ron, 2026-12-24 |
 | D11 | Free | Ron, 2026-12-24 |
 | D12 | Store identity as in §8 | Ron, 2026-12-24 |
+| D13 | The open files are tabs in one window | Ron, 2026-12-24 |
 
 ## 8. The Microsoft Store identity
 

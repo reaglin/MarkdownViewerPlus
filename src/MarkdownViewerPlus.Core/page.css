@@ -1,7 +1,4 @@
-:root { color-scheme: light dark; --text: #1f2328; --quiet: #57606a; --back: #ffffff; --soft: #f4f6f8; --line: #d0d7de; --link: #0a58ca; }
-@media (prefers-color-scheme: dark) {
-  :root { --text: #e6e8eb; --quiet: #a6adb5; --back: #1b1d21; --soft: #282b30; --line: #454a52; --link: #7ab7ff; }
-}
+:root { color-scheme: light; --text: #1f2328; --quiet: #57606a; --back: #ffffff; --soft: #f4f6f8; --line: #d0d7de; --link: #0a58ca; }
 body { margin: 0; background: var(--back); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
 main { max-width: 50rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; overflow-wrap: break-word; }
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.6em 0 .6em; }
@@ -25,4 +22,6 @@ li.task-list-item > input:first-child, li.task-list-item > p:first-child > input
 .markdown-alert { margin: 1em 0; padding: .5em 1em; border-left: 4px solid var(--link); background: var(--soft); }
 .markdown-alert-title { font-weight: 600; margin: 0; }
 .markdown-alert-warning, .markdown-alert-caution { border-left-color: #c2410c; }
+figure { margin: 1em 0; }
+.web-picture { display: inline-block; border: 1px dashed var(--quiet); border-radius: 4px; padding: .2em .6em; color: var(--quiet); }
 @media print { main { max-width: none; padding: 0; } pre { white-space: pre-wrap; } pre, table, img, svg { break-inside: avoid; } }

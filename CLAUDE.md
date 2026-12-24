@@ -9,7 +9,8 @@ The portfolio's shared guidance is in `..\CLAUDE.md` (loaded automatically); the
 view-only program for Markdown files, with Save As: HTML and PDF, and HTML back to Markdown. Free. WPF on .NET 10, offline, no AI.
 
 **Status, 2026-12-24:** the design is agreed in its main points and phase 1 is built: `src/MarkdownViewerPlus.Core` (reading files,
-both conversions, the sanitizer, the saved page) with 63 tests. Phase 2 is built too: `src/MarkdownViewerPlus.App`, the viewer window; ⚠️ Ron's hand-test 1. Phase 3, Save As, is next.
+both conversions, the sanitizer, the saved page) with 67 tests. Phases 2 and 3 are built too: `src/MarkdownViewerPlus.App`, the viewer with
+tabs, Save As (HTML, PDF, Markdown) and Print; ⚠️ Ron's hand-tests 1 and 2. Phase 4 (Help, About, usability) is next.
 **Build with `dotnet build MarkdownViewerPlus.slnx` before `dotnet test`: the tests alone do not build the window.** Read `docs/PLAN.md` (the design and its decisions), then
 `docs/DEVELOPMENT-PLAN.md` (tasks, and the open questions for Ron).
 
