@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+artifacts/
+# Hand-test build output (docs/MANUAL-TESTING.md, when it exists)
+manual-test/
+__pycache__/

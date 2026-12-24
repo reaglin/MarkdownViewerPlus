@@ -1,0 +1,20 @@
+# CLAUDE.md
+
+The portfolio's shared guidance is in `..\CLAUDE.md` (loaded automatically); the rules every program follows are in
+`..\docs\PROGRAM-RULES.md`, `..\USABILITY-CHECKLIST.md` and `..\RELEASES.md`.
+
+## What this is
+
+**MarkdownViewer+** (repo folder `MarkdownViewerPlus`; name reserved on the Microsoft Store by Ron, 2026-12-24): a simple
+view-only program for Markdown files, with Save As: HTML and PDF, and HTML back to Markdown. Free. WPF on .NET 10, offline, no AI.
+
+**Status: design, 2026-12-24. No code yet.** Read `docs/PLAN.md` (the design and its decisions), then
+`docs/DEVELOPMENT-PLAN.md` (tasks, and the open questions for Ron).
+
+## Rules for this program
+
+- **Keep it simple.** It is a viewer first. A feature that is not opening, reading, finding, printing or converting needs
+  Ron's yes before it is planned.
+- **A document is untrusted.** Everything shown goes through the sanitizer; only the program's own scripts (KaTeX,
+  Mermaid) run, never one from a document.
+- **Never overwrite the file being viewed.** Save As always writes a new file, and says what could not be carried over.

@@ -1,0 +1,89 @@
+# MarkdownViewer+ — development plan
+
+The design is in `PLAN.md`. Started 2026-12-24; nothing is built yet.
+
+## How an item is marked
+
+| Mark | Means |
+|---|---|
+| ⬜ | to do |
+| ⚠️ | action needed from Ron: look at it, or answer a question (the row says which) |
+| ✅ | done, and verified by Ron |
+
+## Open questions for Ron
+
+All asked 2026-12-24; Ron answered all six the same day.
+
+| # | Question | Proposed | Answer |
+|---|---|---|---|
+| 1 | View only, or edit too? | View only | **View only, with Save As** (2026-12-24) |
+| 2 | Which formats? | HTML and PDF | **HTML and PDF** (2026-12-24) |
+| 3 | Load pictures from the web automatically? | No; one click shows them | **The single click** (2026-12-24) |
+| 4 | Draw formulas and Mermaid diagrams? | Not in 1.0 | **Draw them** (2026-12-24): tasks 1.7, 2.7, 3.1 |
+| 5 | Free, like most of the family? | Yes | **Yes, free** (2026-12-24) |
+| 6 | From Partner Center: the Package/Identity/Name and the Store ID | — | **`DeanEaglin.MarkdownViewer`, 9PBDB6NZSKQQ** (2026-12-24); all of it in `PLAN.md` §8 |
+
+## Phase 0 — the design and the repository
+
+| # | Task | Done when |
+|---|---|---|
+| 0.1 | ⚠️ The design (`PLAN.md`): Ron to review | Ron agrees, or his changes are in |
+| 0.2 | ⬜ GitHub repo `reaglin/MarkdownViewerPlus` (private); `.gitignore`, solution, `Directory.Build.props`, three projects | builds clean with warnings as errors |
+| 0.3 | ⬜ A line in `..\CLAUDE.md`'s Store index | in the shared repo |
+
+## Phase 1 — the core: reading and converting
+
+| # | Task | Done when |
+|---|---|---|
+| 1.1 | ⬜ Read a file: encodings, front matter, title | tests for each encoding |
+| 1.2 | ⬜ Markdown → HTML, sanitized; the contents list from the headings | scripts, event attributes and `javascript:` links removed; task-list boxes, note boxes and heading links kept |
+| 1.3 | ⬜ HTML → Markdown, with our converters for formulas, note boxes and definition lists | all 19 samples in `PLAN.md` §4 come back the same (front matter by its own test) |
+| 1.4 | ⬜ The loss report: front matter, merged cells, scripts, forms, embedded video | each has a test and a plain sentence |
+| 1.5 | ⬜ A complete page or only the content; local pictures put inside the file | the file still shows its pictures after it is moved to another folder |
+| 1.6 | ⬜ Real files: this folder's own READMEs and plans, and saved web pages; time large ones | converted and read through; the 7.4 s result explained |
+| 1.7 | ⬜ Recognise formulas and Mermaid blocks, and turn drawn ones back into their source | "$5 to $10" stays text; a saved page returns the same formulas and diagrams |
+
+## Phase 2 — the viewer
+
+| # | Task | Done when |
+|---|---|---|
+| 2.1 | ⬜ The window, the page view, Open, drag and drop, recent files, the empty screen, the sample | a first-time user can open and read a file |
+| 2.2 | ⬜ Local pictures; links: web → browser, local Markdown → here, with Back | a README with pictures in `../images` shows them |
+| 2.3 | ⬜ Contents list, Find, zoom, light and dark | keyboard works for all of it |
+| 2.4 | ⬜ Page / Source switch | |
+| 2.5 | ⬜ Refresh when the file changes on disk, keeping the place; a deleted file is explained | works with editors that save by replacing the file |
+| 2.6 | ⬜ Pictures from the web after a single click | nothing goes to the network before the click |
+| 2.7 | ⬜ Draw formulas (KaTeX) and diagrams (Mermaid), in light and dark, with no internet | a mistake in one shows its source and a message; a script in the document never runs |
+
+## Phase 3 — Save As
+
+| # | Task | Done when |
+|---|---|---|
+| 3.1 | ⬜ Save As… with its types; Web page, with formulas and diagrams already drawn; Copy as HTML | the saved page looks like the window in a browser, offline, and has no scripts |
+| 3.2 | ⬜ Open HTML; Save As Markdown, with a preview; Copy as Markdown | the file being viewed cannot be overwritten |
+| 3.3 | ⬜ The result: where it was saved, Open it, Show in folder, what was not carried over | |
+| 3.4 | ⬜ Save As PDF, and Print | light colours; tables, code and diagrams not cut off at the page edge |
+
+## Phase 4 — the family's rules, usability and hand-testing
+
+| # | Task | Done when |
+|---|---|---|
+| 4.1 | ⬜ Help menu: Help for this screen (F1), Help on the web, Send feedback, Check for a new version, About (Dr. Ron Eaglin's card, the links) | matches `USABILITY-CHECKLIST.md` 6.3–6.5 and `PROGRAM-RULES.md` |
+| 4.2 | ⬜ UX review of every screen (walkthrough and heuristics), at 150 % scaling and with a screen reader | fixes recorded here |
+| 4.3 | ⬜ `docs/MANUAL-TESTING.md` and `manual-test\MarkdownViewerPlus.exe` | Ron's hand-test |
+
+## Phase 5 — the Microsoft Store
+
+| # | Task | Done when |
+|---|---|---|
+| 5.1 | ⬜ The icon | Ron chooses |
+| 5.2 | ⬜ MSIX packaging with the real identity (`PLAN.md` §8); `.md` and `.markdown` open with it, `.html` offered under "Open with" | a double-click on a `.md` file opens it in the installed copy |
+| 5.3 | ⬜ softwareplus.ai/markdownviewer: page, help, privacy policy with "Feedback you send"; `apps.json` | live |
+| 5.4 | ⬜ Listing, screenshots, the Windows App Certification Kit; the libraries' licence notices in About | Ron submits; `RELEASES.md` has its row |
+
+## References
+
+- `PLAN.md` — the design, the measurements and the decisions
+- `..\..\USABILITY-CHECKLIST.md` — what every screen must meet, and the manual-test template
+- `..\..\docs\PROGRAM-RULES.md` — the rules every program follows (in the shared repo on GitHub; pull to get it)
+- `..\..\AccessibilityPlus\` — the model for About, the update check, WebView2 and packaging
