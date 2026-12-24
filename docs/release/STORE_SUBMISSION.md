@@ -9,7 +9,7 @@ What Partner Center asks besides the listing (`STORE_LISTING.md`). Written 2026-
 | 1 | Hand-tests 1 to 4 (`docs/MANUAL-TESTING.md`) | ⚠️ Ron |
 | 2 | The license: MIT (Ron, 2026-12-24), in `LICENSE` | done |
 | 3 | Make the GitHub repository public (the listing, About and the website link to it) | done 2026-12-24 (Ron) |
-| 4 | Website: merge the branch `markdownviewer-pages` in SoftwarePlus and deploy with `deploy.ps1`. The privacy page must be live before the submission | ⚠️ Ron says when |
+| 4 | Website: approved by Ron 2026-12-24 and on `main` of SoftwarePlus, **not deployed yet**: the computer used that day has no SSH key for the server. On the one that has: `git pull`, then `.\deploy.ps1 -Reason "MarkdownViewer+: new pages" -Only markdownviewer,index.html,privacy/index.html,images/icons/markdownviewer.png,feedback/programs.js,feedback/index.html`. The privacy page must be live before the submission | ⚠️ deploy |
 | 5 | Build the package from the released commit: `packaging/make-msixupload.ps1` | rebuilt 2026-12-24; the program has not changed since |
 | 6 | Windows App Certification Kit: `packaging/run-wack.ps1`, on a computer that has the Windows SDK | not run: this computer has no kit. The Store runs its own checks |
 
