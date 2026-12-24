@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reading files, both conversions, the sanitizer and the saved page. No window. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.8.0" />
+    <PackageReference Include="ReverseMarkdown" Version="6.5.1" />
+    <!-- Brings AngleSharp, which every step here uses to read HTML. -->
+    <PackageReference Include="HtmlSanitizer" Version="11.0.103" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="page.css" LogicalName="page.css" />
+  </ItemGroup>
+</Project>

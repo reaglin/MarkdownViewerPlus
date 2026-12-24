@@ -79,7 +79,8 @@ never overwritten: Save As refuses its own name and says why.
 \* The comparison cannot see front matter: it is not in the HTML at all, so going to HTML loses it. We must say so.
 
 Also seen: a merged table cell loses its merge, and a page's navigation menu is kept as ordinary text. So we write our own
-handling for the three changed cases and report the other losses.
+handling for the three changed cases and report the other losses. **Built 2026-12-24:** all 19 now come back the same; the
+results on real files are in `DEVELOPMENT-PLAN.md`, phase 1.
 
 ## 5. How it is built
 
@@ -118,8 +119,10 @@ tests/MarkdownViewerPlus.Tests
 - **Serving the page:** through WebView2's request handler, not `NavigateToString`, which has a 2 MB limit and cannot reach
   pictures beside the file. The handler serves only picture files.
 - **Text encoding:** read UTF-8 with or without a BOM, UTF-16 and older Windows text; write UTF-8.
-- **Large files:** an artificial 1.1 MB file took 7.4 s to convert. The cause is not known; it may be the sample's odd
-  shape. Measure on real large files, and convert off the window's thread whatever the result.
+- **Large files:** fast on real ones (155 KB in 0.1 s). Convert off the window's thread all the same.
+- **Markdig's features are chosen one by one.** Its "advanced" set deletes text such as `{name}`.
+- **How a drawn formula or diagram keeps its source** (the page script must write these, and `HtmlToMarkdown` reads them):
+  KaTeX's own `<annotation encoding="application/x-tex">`, and `<figure data-mermaid="source">` round the diagram.
 
 ## 6. Privacy
 

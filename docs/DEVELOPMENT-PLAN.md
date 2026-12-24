@@ -1,6 +1,6 @@
 # MarkdownViewer+ — development plan
 
-The design is in `PLAN.md`. Started 2026-12-24; nothing is built yet.
+The design is in `PLAN.md`. Started 2026-12-24. **Phase 1 (the conversion code, no window) was built the same day**; phase 2, the window, is next.
 
 ## How an item is marked
 
@@ -28,20 +28,27 @@ All asked 2026-12-24; Ron answered all six the same day.
 | # | Task | Done when |
 |---|---|---|
 | 0.1 | ⚠️ The design (`PLAN.md`): Ron to review | Ron agrees, or his changes are in |
-| 0.2 | ⬜ GitHub repo `reaglin/MarkdownViewerPlus` (private); `.gitignore`, solution, `Directory.Build.props`, three projects | builds clean with warnings as errors |
-| 0.3 | ⬜ A line in `..\CLAUDE.md`'s Store index | in the shared repo |
+| 0.2 | ⚠️ Built: GitHub repo `reaglin/MarkdownViewerPlus` (private), solution, Core and Tests; the App project comes with task 2.1 | builds clean with warnings as errors |
+| 0.3 | ⚠️ A line in `..\CLAUDE.md`'s Store index: committed on this PC, the shared repo is not pushed yet | in the shared repo on GitHub |
 
 ## Phase 1 — the core: reading and converting
 
+⚠️ here means built and tested; there is no window yet, so Ron sees it with the phase 2 hand-test. 60 tests pass.
+
+**Tried on real files (1.6):** 138 Markdown files from ten repos and 60 pages of softwareplus.ai, each converted and back. All 198 kept
+every word. 134 of the 138 Markdown files also kept their exact structure; the other four have small differences (an italic inside bold
+is lost, for example). A 155 KB plan is ready to show in 0.1 s. The 7.4 s in the first test came from
+thousands of identical headings, which the program now numbers itself. The try-out program was not kept in the repo.
+
 | # | Task | Done when |
 |---|---|---|
-| 1.1 | ⬜ Read a file: encodings, front matter, title | tests for each encoding |
-| 1.2 | ⬜ Markdown → HTML, sanitized; the contents list from the headings | scripts, event attributes and `javascript:` links removed; task-list boxes, note boxes and heading links kept |
-| 1.3 | ⬜ HTML → Markdown, with our converters for formulas, note boxes and definition lists | all 19 samples in `PLAN.md` §4 come back the same (front matter by its own test) |
-| 1.4 | ⬜ The loss report: front matter, merged cells, scripts, forms, embedded video | each has a test and a plain sentence |
-| 1.5 | ⬜ A complete page or only the content; local pictures put inside the file | the file still shows its pictures after it is moved to another folder |
-| 1.6 | ⬜ Real files: this folder's own READMEs and plans, and saved web pages; time large ones | converted and read through; the 7.4 s result explained |
-| 1.7 | ⬜ Recognise formulas and Mermaid blocks, and turn drawn ones back into their source | "$5 to $10" stays text; a saved page returns the same formulas and diagrams |
+| 1.1 | ⚠️ Read a file: encodings, front matter, title | tests for each encoding |
+| 1.2 | ⚠️ Markdown → HTML, sanitized; the contents list from the headings | scripts, event attributes and `javascript:` links removed; task-list boxes, note boxes and heading links kept |
+| 1.3 | ⚠️ HTML → Markdown, with our converters for formulas, note boxes and definition lists | all 19 samples in `PLAN.md` §4 come back the same (front matter by its own test) |
+| 1.4 | ⚠️ The loss report: front matter, merged cells, scripts, forms, embedded video | each has a test and a plain sentence |
+| 1.5 | ⚠️ A complete page or only the content; local pictures put inside the file | the file still shows its pictures after it is moved to another folder |
+| 1.6 | ⚠️ Real files: this folder's own READMEs and plans, and saved web pages; time large ones | converted and read through; the 7.4 s result explained |
+| 1.7 | ⚠️ Recognise formulas and Mermaid blocks, and turn drawn ones back into their source | "$5 to $10" stays text; a saved page returns the same formulas and diagrams |
 
 ## Phase 2 — the viewer
 
