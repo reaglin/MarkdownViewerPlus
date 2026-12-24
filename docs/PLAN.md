@@ -86,7 +86,7 @@ results on real files are in `DEVELOPMENT-PLAN.md`, phase 1.
 
 | Part | Choice | Why |
 |---|---|---|
-| App | WPF, .NET 10, `net10.0-windows10.0.19041.0`, CommunityToolkit.Mvvm | the family's stack; the Store update check needs that target |
+| App | WPF, .NET 10, `net10.0-windows10.0.19041.0`, WPF's own Windows 11 light and dark theme | the family's stack; the Store update check needs that target. One window needs no MVVM toolkit, so there is none |
 | Markdown → HTML | **Markdig** 1.8.0 (BSD-2-Clause) | tables, task lists, footnotes and note boxes built in |
 | HTML → Markdown | **ReverseMarkdown** 6.5.1 (MIT) plus our own converters | see the measurements above |
 | Safety | **HtmlSanitizer** 11.0.103 (MIT) | Markdig passes `<script>` and `javascript:` links through; the sanitizer removed both in the test |
@@ -108,6 +108,8 @@ tests/MarkdownViewerPlus.Tests
 
 ### Points to get right
 
+- **An HTML file shows in the program's own plain style**, not its original layout: its styles and scripts are removed with
+  everything else that is not trusted. The words, pictures, tables and links stay.
 - **Only the program's own scripts run.** Drawing needs KaTeX and Mermaid, both shipped inside the program. The document is
   sanitized first, and the content policy lets only our scripts run, so a script in a document stays dead. Tried in Edge
   (WebView2's engine) on 2026-12-24: a formula and a flowchart were drawn, and the document's own script was blocked.

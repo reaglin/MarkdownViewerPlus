@@ -10,6 +10,8 @@ public sealed record SavedHtml(string Html, IReadOnlyList<string> Notes);
 /// <summary>Writes the page as an HTML file: a complete page with its style and pictures inside, or only the content.</summary>
 public static class SavedPage
 {
+    public static string PictureType(string path) => PictureTypes[Path.GetExtension(path)];
+
     private static readonly Dictionary<string, string> PictureTypes = new(StringComparer.OrdinalIgnoreCase)
     {
         [".png"] = "image/png", [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg", [".gif"] = "image/gif",
@@ -96,9 +98,9 @@ public static class SavedPage
         }
     }
 
-    private static bool IsShare(string path) => path.Length > 1 && path[0] is '\\' or '/' && path[1] is '\\' or '/';
+    internal static bool IsShare(string path) => path.Length > 1 && path[0] is '\\' or '/' && path[1] is '\\' or '/';
 
-    private static bool IsWeb(string source) =>
+    internal static bool IsWeb(string source) =>
         source.StartsWith("http:", StringComparison.OrdinalIgnoreCase) || source.StartsWith("https:", StringComparison.OrdinalIgnoreCase)
         || source.StartsWith("//", StringComparison.Ordinal);
 

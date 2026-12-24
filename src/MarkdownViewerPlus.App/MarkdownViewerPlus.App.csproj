@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- A Windows version, so the program can ask the Microsoft Store for a new version. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MarkdownViewerPlus</AssemblyName>
+    <RootNamespace>MarkdownViewerPlus.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF's light and dark theme (ThemeMode) is still marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <ProjectReference Include="..\MarkdownViewerPlus.Core\MarkdownViewerPlus.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- KaTeX 0.19.1 and Mermaid 13.0.0, both MIT, unchanged from npm. -->
+    <EmbeddedResource Include="Page\*" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Sample\*" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

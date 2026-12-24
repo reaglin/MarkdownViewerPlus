@@ -1,6 +1,6 @@
 # MarkdownViewer+ — development plan
 
-The design is in `PLAN.md`. Started 2026-12-24. **Phase 1 (the conversion code, no window) was built the same day**; phase 2, the window, is next.
+The design is in `PLAN.md`. Started 2026-12-24. **Phases 1 (the conversion code) and 2 (the viewer) were built the same day.** ⚠️ Ron: hand-test 1 in `MANUAL-TESTING.md`. Phase 3, Save As, is next.
 
 ## How an item is marked
 
@@ -28,12 +28,12 @@ All asked 2026-12-24; Ron answered all six the same day.
 | # | Task | Done when |
 |---|---|---|
 | 0.1 | ⚠️ The design (`PLAN.md`): Ron to review | Ron agrees, or his changes are in |
-| 0.2 | ⚠️ Built: GitHub repo `reaglin/MarkdownViewerPlus` (private), solution, Core and Tests; the App project comes with task 2.1 | builds clean with warnings as errors |
-| 0.3 | ⚠️ A line in `..\CLAUDE.md`'s Store index: committed on this PC, the shared repo is not pushed yet | in the shared repo on GitHub |
+| 0.2 | ⚠️ Built: GitHub repo `reaglin/MarkdownViewerPlus` (private), solution, Core, App and Tests | builds clean with warnings as errors |
+| 0.3 | ⚠️ A line in `..\CLAUDE.md`'s Store index: in the shared repo on GitHub | in the shared repo on GitHub |
 
 ## Phase 1 — the core: reading and converting
 
-⚠️ here means built and tested; there is no window yet, so Ron sees it with the phase 2 hand-test. 60 tests pass.
+⚠️ here means built and tested; Ron sees it through the window, hand-test 1.
 
 **Tried on real files (1.6):** 138 Markdown files from ten repos and 60 pages of softwareplus.ai, each converted and back. All 198 kept
 every word. 134 of the 138 Markdown files also kept their exact structure; the other four have small differences (an italic inside bold
@@ -52,15 +52,19 @@ thousands of identical headings, which the program now numbers itself. The try-o
 
 ## Phase 2 — the viewer
 
+⚠️ here means built and tried by driving the real window: opening, links and Back, Find, refresh after a save, a deleted file, light
+and dark, pictures from the web, and the keyboard with the focus in the page. 63 tests pass (they cover the core, not the window).
+Not tried: dragging files in, opening the browser, changing colors in an open window, Ctrl+wheel; they are in hand-test 1.
+
 | # | Task | Done when |
 |---|---|---|
-| 2.1 | ⬜ The window, the page view, Open, drag and drop, recent files, the empty screen, the sample | a first-time user can open and read a file |
-| 2.2 | ⬜ Local pictures; links: web → browser, local Markdown → here, with Back | a README with pictures in `../images` shows them |
-| 2.3 | ⬜ Contents list, Find, zoom, light and dark | keyboard works for all of it |
-| 2.4 | ⬜ Page / Source switch | |
-| 2.5 | ⬜ Refresh when the file changes on disk, keeping the place; a deleted file is explained | works with editors that save by replacing the file |
-| 2.6 | ⬜ Pictures from the web after a single click | nothing goes to the network before the click |
-| 2.7 | ⬜ Draw formulas (KaTeX) and diagrams (Mermaid), in light and dark, with no internet | a mistake in one shows its source and a message; a script in the document never runs |
+| 2.1 | ⚠️ The window, the page view, Open, drag and drop, recent files, the empty screen, the sample | a first-time user can open and read a file |
+| 2.2 | ⚠️ Local pictures; links: web → browser, local Markdown → here, with Back | a README with pictures in `../images` shows them |
+| 2.3 | ⚠️ Contents list, Find, zoom, light and dark | keyboard works for all of it |
+| 2.4 | ⚠️ Page / Source switch | |
+| 2.5 | ⚠️ Refresh when the file changes on disk, keeping the place; a deleted file is explained | works with editors that save by replacing the file |
+| 2.6 | ⚠️ Pictures from the web after a single click | nothing goes to the network before the click |
+| 2.7 | ⚠️ Draw formulas (KaTeX) and diagrams (Mermaid), in light and dark, with no internet | a mistake in one shows its source and a message; a script in the document never runs |
 
 ## Phase 3 — Save As
 
@@ -90,6 +94,7 @@ thousands of identical headings, which the program now numbers itself. The try-o
 
 ## References
 
+- `MANUAL-TESTING.md` — the hand-tests, and how to make the program to test
 - `PLAN.md` — the design, the measurements and the decisions
 - `..\..\USABILITY-CHECKLIST.md` — what every screen must meet, and the manual-test template
 - `..\..\docs\PROGRAM-RULES.md` — the rules every program follows (in the shared repo on GitHub; pull to get it)

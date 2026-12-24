@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MarkdownViewerPlus.App/MarkdownViewerPlus.App.csproj" />
     <Project Path="src/MarkdownViewerPlus.Core/MarkdownViewerPlus.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
