@@ -112,6 +112,12 @@ page with no message, and a PDF failed with 0x800700AA ("in use"). The program n
 | 5.4 | ⚠️ Written: the listing, six screenshots and the submission answers (`docs/release/`). The licenses of the open-source parts are in Help ▸ About. Submitted by Ron 2026-12-27, in certification | Ron submits; `RELEASES.md` has its row |
 | 5.5 | ⚠️ Free and open source (Ron, 2026-12-24). MIT license chosen by Ron and the GitHub repository made public the same day. All commits were searched for keys, passwords and private paths: none found | the repository is public and has a `LICENSE` |
 
+## Next version
+
+| # | Task | Done when |
+|---|---|---|
+| N.1 | Splash screen with the softwareplus.ai band (Ron, 2026-12-27; `..\docs\PROGRAM-RULES.md`), at least 3 seconds. **Never when a file is double-clicked** (Ron). Model: `..\GamifyPlus\src\GamifyPlus.App\ProgramSplash.cs`; picture `..\docs\program-splash\samples\markdownviewer.png` | Ron has seen both ways of starting it |
+
 ## References
 
 - `MANUAL-TESTING.md` — the hand-tests, and how to make the program to test
