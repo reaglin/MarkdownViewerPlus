@@ -11,8 +11,8 @@ What Partner Center asks besides the listing (`STORE_LISTING.md`). Written 2026-
 | 3 | Make the GitHub repository public (the listing, About and the website link to it) | done 2026-12-24 (Ron) |
 | 4 | Website: program page, help, privacy policy, home tile and feedback entry | live 2026-12-27 |
 | 5 | Build the package from the released commit: `packaging/make-msixupload.ps1` | built 2026-12-27 from `e34277a` on the dev machine, 71 tests pass, family name matches: `artifacts/MarkdownViewerPlus_1.0.0.0_x64_bundle.msixupload`; uploaded by Ron, Validated |
-| 6 | Windows App Certification Kit: `packaging/run-wack.ps1`, on a computer that has the Windows SDK | ⚠️ Ron: the dev machine has the kit |
-| 7 | Partner Center (2026-12-27): every section Complete: free, Productivity, 3+ / Everyone, listing with six captioned screenshots, MIT license text, testers' notes. The package's capabilities make Partner Center set "uses personal information" to Yes and require the privacy URL. The seven search terms were typed; the box is empty after a reload (a known quirk) | done; ⚠️ Submit for certification |
+| 6 | Windows App Certification Kit: `packaging/run-wack.ps1`, on a computer that has the Windows SDK | no report on the dev machine when it was submitted (2026-12-27) |
+| 7 | Partner Center (2026-12-27): every section Complete: free, Productivity, 3+ / Everyone, listing with six captioned screenshots, MIT license text, testers' notes. The package's capabilities make Partner Center set "uses personal information" to Yes and require the privacy URL. The seven search terms were typed; the box is empty after a reload (a known quirk) | done; submitted for certification by Ron 2026-12-27, in certification |
 
 ## After it is live
 

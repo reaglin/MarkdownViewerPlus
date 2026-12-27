@@ -8,12 +8,12 @@ The portfolio's shared guidance is in `..\CLAUDE.md` (loaded automatically); the
 **MarkdownViewer+** (repo folder `MarkdownViewerPlus`; name reserved on the Microsoft Store by Ron, 2026-12-24): a simple
 view-only program for Markdown files, with Save As: HTML and PDF, and HTML back to Markdown. Free. WPF on .NET 10, offline, no AI.
 
-**Status, 2026-12-24:** the design is agreed in its main points and phase 1 is built: `src/MarkdownViewerPlus.Core` (reading files,
+**1.0.0 submitted to the Store 2026-12-27, in certification; website live.** **Status, 2026-12-24:** the design is agreed in its main points and phase 1 is built: `src/MarkdownViewerPlus.Core` (reading files,
 both conversions, the sanitizer, the saved page) with 71 tests. Phases 2 and 3 are built too: `src/MarkdownViewerPlus.App`, the viewer with
 tabs, Save As (HTML, PDF, Markdown) and Print; and phase 4: 500 recent files, Help, About, UX review;
 ⚠️ Ron's hand-tests 1 to 4. Phase 5: icon, Store package
 (`packaging/`) and the default for .md files are built; website pages
-and listing are written, not live (`docs/release/STORE_SUBMISSION.md` has the steps left). Free and open source (Ron, 2026-12-24). Scripts that drive the window set `MARKDOWNVIEWER_DATA`.
+are live and the listing is in Partner Center (`docs/release/STORE_SUBMISSION.md` has the steps after it is live). Free and open source (Ron, 2026-12-24). Scripts that drive the window set `MARKDOWNVIEWER_DATA`.
 **Build with `dotnet build MarkdownViewerPlus.slnx` before `dotnet test`: the tests alone do not build the window.** Read `docs/PLAN.md` (the design and its decisions), then
 `docs/DEVELOPMENT-PLAN.md` (tasks, and the open questions for Ron).
 
