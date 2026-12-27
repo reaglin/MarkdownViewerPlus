@@ -116,7 +116,7 @@ page with no message, and a PDF failed with 0x800700AA ("in use"). The program n
 
 | # | Task | Done when |
 |---|---|---|
-| N.1 | Splash screen with the softwareplus.ai band (Ron, 2026-12-27; `..\docs\PROGRAM-RULES.md`), at least 3 seconds. **Never when a file is double-clicked** (Ron). Model: `..\GamifyPlus\src\GamifyPlus.App\ProgramSplash.cs`; picture `..\docs\program-splash\samples\markdownviewer.png` | Ron has seen both ways of starting it |
+| N.1 | Splash screen with the softwareplus.ai band (Ron, 2026-12-27; `..\docs\PROGRAM-RULES.md`), at least 3 seconds. **Never when a file is double-clicked** (Ron). Model: `..\GamifyPlus\src\GamifyPlus.App\ProgramSplash.cs`; picture `..\docs\program-splash\samples\markdownviewer.png` . ⚠️ Built 2026-12-27, for the version after 1.0.0: started and timed both ways, 71 tests pass. **The tag `v1.0.0` belongs on the submitted commit, not on this one** | Ron has seen both ways of starting it |
 
 ## References
 

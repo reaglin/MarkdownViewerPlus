@@ -19,6 +19,8 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\dr-ron-eaglin.jpg" />
+    <!-- The splash screen, drawn by ..\docs\program-splash\make_program_splash.py (Ron, 2026-12-27). -->
+    <Resource Include="Images\splash.png" />
   </ItemGroup>
   <ItemGroup>
     <!-- KaTeX 0.19.1 and Mermaid 13.0.0, both MIT, unchanged from npm. -->
